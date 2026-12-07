@@ -1,0 +1,30 @@
+{
+ "credit": {
+  "Corporate": {
+   "approve_loans": 386,
+   "mean_pd": 0.08369322159695601,
+   "observed_default": 0.07512953367875648,
+   "ecl_rate_base": 0.021100472983270932,
+   "ecl_rate_stress": 0.03295746046031526
+  },
+  "Retail": {
+   "approve_loans": 1211,
+   "mean_pd": 0.08087915133425305,
+   "observed_default": 0.07597027250206441,
+   "ecl_rate_base": 0.02221437479915973,
+   "ecl_rate_stress": 0.033928895351203595
+  }
+ },
+ "equity_ew": {
+  "total_return": 0.1750322987020345,
+  "sharpe": 1.8384620798581672,
+  "var95": 0.0079909529219167,
+  "max_dd": -0.0385103647975958
+ },
+ "fraud_cost_reduction": 0.3311188811188811,
+ "put_loss_cut": 0.47572329346976605,
+ "put_premium_pct": 0.0374076313823609,
+ "stage_total_cr": 58.1,
+ "stage_expected_loss_cr": 2.24,
+ "stage_stress_loss_cr": 13.41
+}

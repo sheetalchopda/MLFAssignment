@@ -1,0 +1,4 @@
+stage,INR_crore,live_risk_release_now_INR_crore,gate
+Data engineering and paper replay,1,0,"Budget approval; verified event sequencing, timestamp resolution and fee/quote units"
+Controlled live pilot,2,0,Independent prospective event/fill replay >=60 sessions; positive net matched-fill results under base and moderate stress; risk and compliance sign-off
+Scaling reserve,7,0,"Successful pilot, reconciled fills, capacity/market impact, limits and rollback; separate board approval"

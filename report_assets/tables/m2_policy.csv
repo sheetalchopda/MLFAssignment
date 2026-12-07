@@ -1,0 +1,5 @@
+policy,selected_count,observed_default_rate,predicted_ecl_rate_recovery50
+Existing approve rule,309,0.0614886731391585,0.0318970965024972
+Stress-screened existing,294,0.0578231292517006,0.0296970724319161
+Controlled PD <=15% expansion,397,0.0831234256926952,0.0317897254780084
+Controlled PD <=20% expansion,501,0.0878243512974051,0.0327201642122524

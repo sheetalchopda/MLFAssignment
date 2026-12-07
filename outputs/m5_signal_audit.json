@@ -1,0 +1,347 @@
+{
+ "description": "Module 5 signal audit (tools/signal_audit.py). Models use train+validation dates only; test window untouched.",
+ "window": {
+  "first_feature_date": "2021-07-16",
+  "last_feature_date": "2025-07-09",
+  "sessions": 1039,
+  "rows": 15585,
+  "walk_forward": "expanding, 400 initial sessions, 5 folds, 6-session purge"
+ },
+ "features": {
+  "small": [
+   "ret_1",
+   "mom_20",
+   "vol_20"
+  ],
+  "big": [
+   "ret_1",
+   "mom_20",
+   "vol_20",
+   "ret_lag2",
+   "ret_lag3",
+   "ret_lag4",
+   "ret_lag5",
+   "ret_lag6",
+   "ret_lag7",
+   "ret_lag8",
+   "ret_lag9",
+   "ret_lag10",
+   "mom_5",
+   "mom_10",
+   "mom_60",
+   "mom_120",
+   "mom_120_skip20",
+   "vol_5",
+   "vol_60",
+   "vol_ratio_5_60",
+   "rsi_14",
+   "dist_hi_20",
+   "dist_lo_20",
+   "dist_hi_120",
+   "dist_lo_120",
+   "ma_5_20",
+   "ma_20_60",
+   "volu_z20",
+   "volu_chg5",
+   "skew_20",
+   "max_ret_20",
+   "dow",
+   "xs_ret_1",
+   "xs_mom_5",
+   "xs_mom_20",
+   "xs_mom_60",
+   "xs_vol_20",
+   "xs_volu_z20",
+   "sec_mom_20"
+  ]
+ },
+ "data_checks": {
+  "stocks": 15,
+  "sessions": 1456,
+  "provided_return_vs_close_corr": 1.0,
+  "avg_pairwise_corr": 0.004049370496545933,
+  "same_sector_corr": 0.010240279754113027,
+  "same_sector_pairs": 14,
+  "autocorr_lags_1_5_avg": [
+   0.00384,
+   0.00147,
+   -0.00394,
+   0.00768,
+   -0.01232
+  ],
+  "autocorr_lags_1_10_range": [
+   -0.012322862845798426,
+   0.007679887954479854
+  ],
+  "autocorr_noise_band_95": 0.051365956999374,
+  "variance_ratio_5": 1.008323187717068,
+  "variance_ratio_20": 0.993680009577279,
+  "macro_distinct_values_per_date_median": {
+   "Market_Return": 15,
+   "VIX": 15,
+   "Interest_Rate": 15,
+   "GDP_Growth": 15
+  },
+  "macro_corr_next_day_return": {
+   "Market_Return": -0.00084785522556062,
+   "VIX": 0.003257307819248828,
+   "Interest_Rate": -0.0005447426341409296,
+   "GDP_Growth": 0.0032455596850533065
+  },
+  "market_return_corr_same_row_return": -0.000930832312777053,
+  "market_return_corr_equal_weight_market": -0.0040428139081468755
+ },
+ "models": [
+  {
+   "feature_set": "3 features (as submitted)",
+   "n_features": 3,
+   "model": "Ridge",
+   "in_sample_ic": 0.02833386126069053,
+   "oos_ic": 0.023719676549865232,
+   "t_stat": 0.8863207437610301,
+   "top5_excess_bps_per_period": 4.369745829437829,
+   "periods": 106
+  },
+  {
+   "feature_set": "3 features (as submitted)",
+   "n_features": 3,
+   "model": "Random forest",
+   "in_sample_ic": 0.33043633196072214,
+   "oos_ic": 0.011320754716981128,
+   "t_stat": 0.39700720142425044,
+   "top5_excess_bps_per_period": 2.9038298278906383,
+   "periods": 106
+  },
+  {
+   "feature_set": "3 features (as submitted)",
+   "n_features": 3,
+   "model": "Gradient boosting",
+   "in_sample_ic": 0.12882647868354805,
+   "oos_ic": 0.026274353168866237,
+   "t_stat": 0.9129987235850404,
+   "top5_excess_bps_per_period": 17.146888820884612,
+   "periods": 106
+  },
+  {
+   "feature_set": "3 features (as submitted)",
+   "n_features": 3,
+   "model": "k-nearest neighbours",
+   "in_sample_ic": 0.09860231232182451,
+   "oos_ic": -0.005491913746630718,
+   "t_stat": -0.2149714564421928,
+   "top5_excess_bps_per_period": -3.8304149190919827,
+   "periods": 106
+  },
+  {
+   "feature_set": "3 features (as submitted)",
+   "n_features": 3,
+   "model": "Neural network (MLP)",
+   "in_sample_ic": 0.07457237884067151,
+   "oos_ic": -0.022540431266846347,
+   "t_stat": -0.8524757090506574,
+   "top5_excess_bps_per_period": -8.82980500615611,
+   "periods": 106
+  },
+  {
+   "feature_set": "3 features (as submitted)",
+   "n_features": 3,
+   "model": "Logistic (up/down)",
+   "in_sample_ic": 0.03190133037694013,
+   "oos_ic": 0.017385444743935316,
+   "t_stat": 0.730817222655045,
+   "top5_excess_bps_per_period": -5.395159647354806,
+   "periods": 106
+  },
+  {
+   "feature_set": "39 features",
+   "n_features": 39,
+   "model": "Ridge",
+   "in_sample_ic": 0.09014887551472917,
+   "oos_ic": 0.02287735849056603,
+   "t_stat": 0.8504545345562583,
+   "top5_excess_bps_per_period": -12.235548909062246,
+   "periods": 106
+  },
+  {
+   "feature_set": "39 features",
+   "n_features": 39,
+   "model": "Random forest",
+   "in_sample_ic": 0.6379315806145073,
+   "oos_ic": 0.016745283018867903,
+   "t_stat": 0.5993963784514411,
+   "top5_excess_bps_per_period": 18.631974995957105,
+   "periods": 106
+  },
+  {
+   "feature_set": "39 features",
+   "n_features": 39,
+   "model": "Gradient boosting",
+   "in_sample_ic": 0.5562598986379473,
+   "oos_ic": 0.03985849056603773,
+   "t_stat": 1.4783000119277676,
+   "top5_excess_bps_per_period": 16.671285398804514,
+   "periods": 106
+  },
+  {
+   "feature_set": "39 features",
+   "n_features": 39,
+   "model": "k-nearest neighbours",
+   "in_sample_ic": 0.1286624960405448,
+   "oos_ic": 0.002762803234501349,
+   "t_stat": 0.10877341248371374,
+   "top5_excess_bps_per_period": 9.578103293606766,
+   "periods": 106
+  },
+  {
+   "feature_set": "39 features",
+   "n_features": 39,
+   "model": "Neural network (MLP)",
+   "in_sample_ic": 0.21479648400380105,
+   "oos_ic": 0.06421832884097035,
+   "t_stat": 2.484697712448746,
+   "top5_excess_bps_per_period": 45.52695543681205,
+   "periods": 106
+  },
+  {
+   "feature_set": "39 features",
+   "n_features": 39,
+   "model": "Logistic (up/down)",
+   "in_sample_ic": 0.08205574912891983,
+   "oos_ic": 0.006300539083557952,
+   "t_stat": 0.2323851198034695,
+   "top5_excess_bps_per_period": -8.429339454224564,
+   "periods": 106
+  }
+ ],
+ "best_looking": {
+  "model": "Neural network (MLP)",
+  "feature_set": "39 features",
+  "oos_ic": 0.06421832884097035,
+  "t_stat": 2.484697712448746
+ },
+ "robustness": {
+  "seeds": [
+   {
+    "seed": 0,
+    "oos_ic": -0.002897574123989208,
+    "t_stat": -0.10981163548873107
+   },
+   {
+    "seed": 1,
+    "oos_ic": 0.025741239892183285,
+    "t_stat": 0.8971706509689329
+   },
+   {
+    "seed": 2,
+    "oos_ic": -0.017823450134770887,
+    "t_stat": -0.6965885049317997
+   },
+   {
+    "seed": 3,
+    "oos_ic": 0.005154986522911055,
+    "t_stat": 0.1833585201436959
+   },
+   {
+    "seed": 4,
+    "oos_ic": 0.03483827493261455,
+    "t_stat": 1.4999203173240425
+   },
+   {
+    "seed": 5,
+    "oos_ic": -0.03460242587601078,
+    "t_stat": -1.354194828101553
+   },
+   {
+    "seed": 6,
+    "oos_ic": -0.009400269541778979,
+    "t_stat": -0.35735972498310253
+   },
+   {
+    "seed": 7,
+    "oos_ic": 0.022270889487870617,
+    "t_stat": 0.7535762343537751
+   },
+   {
+    "seed": 8,
+    "oos_ic": -0.05421159029649595,
+    "t_stat": -2.1533242924368
+   },
+   {
+    "seed": 9,
+    "oos_ic": 0.05188679245283018,
+    "t_stat": 1.987304399806464
+   }
+  ],
+  "seed_mean_ic": 0.0020956873315363883,
+  "seed_t_range": [
+   -2.1533242924368,
+   1.987304399806464
+  ],
+  "seeds_t_above_2": 0,
+  "splits": [
+   {
+    "initial_train_sessions": 300,
+    "folds": 6,
+    "oos_ic": -0.02081881533101045,
+    "t_stat": -0.9062582606978553
+   },
+   {
+    "initial_train_sessions": 350,
+    "folds": 8,
+    "oos_ic": 0.017670807453416145,
+    "t_stat": 0.693174529303045
+   },
+   {
+    "initial_train_sessions": 500,
+    "folds": 4,
+    "oos_ic": 0.03416666666666667,
+    "t_stat": 1.1833260161886536
+   },
+   {
+    "initial_train_sessions": 600,
+    "folds": 3,
+    "oos_ic": 0.0610078277886497,
+    "t_stat": 1.5830721293244028
+   }
+  ],
+  "split_t_range": [
+   -0.9062582606978553,
+   1.5830721293244028
+  ],
+  "placebo_t": [
+   -2.0817,
+   -1.7638,
+   -0.4243,
+   0.7568,
+   -1.596,
+   -0.0105,
+   -1.0484,
+   -0.76,
+   0.412,
+   -0.0438,
+   0.5292,
+   -0.1892,
+   0.5502,
+   1.8324,
+   0.208,
+   1.0705,
+   -1.6348,
+   1.1344,
+   0.9713,
+   1.363
+  ],
+  "placebo_t_sd": 1.1066401196367248,
+  "placebo_t_max_abs": 2.0817415736529155,
+  "placebo_share_abs_t_above_2": 0.05
+ },
+ "statistics": {
+  "independent_periods": 106,
+  "ic_standard_error_no_skill": 0.025958706582558253,
+  "noise_band_2se": 0.051917413165116506,
+  "combinations_tested": 12,
+  "combinations_abs_t_above_2": 1,
+  "prob_at_least_one_abs_t_above_2_by_luck": 0.4281136221799686,
+  "full_history_periods": 242,
+  "min_detectable_ic_full_history_80pct_power": 0.04810456929208346
+ }
+}

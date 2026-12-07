@@ -1,0 +1,9 @@
+proposed_control,limit,unit,application
+Maximum pilot gross open inventory,20000000,INR,Require verified position and fill ledger; stop at cap
+Maximum open gross exposure per stock,4000000,INR,20% of pilot envelope; count all open exposures
+Maximum new order notional,100000,INR,0.5% of pilot; shrink for volatility and quote depth
+Maximum displayed best-side participation,1,%,Assumes validated share units; reject stale quotes
+Daily net loss halt,100000,INR,0.5% of pilot; flatten safely under supervision and suspend
+Pilot peak-to-trough loss halt,400000,INR,2% of pilot; suspend and independent review
+Minimum prospective validation sample,60,trading sessions,"Event/fill audit, cost and capacity validation before pilot"
+Overnight inventory,0,INR,No overnight carry; subject to market and risk approval

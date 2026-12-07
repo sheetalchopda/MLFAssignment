@@ -1,0 +1,2 @@
+option_id,shares,put_units,assumed_multiplier,spot,strike,theoretical_premium_per_unit,source_market_premium_per_unit,theoretical_expiry_loss_floor_source_units,source_quote_expiry_loss_floor_source_units,assumptions
+7001075,100,100,1,2663.76,2663.62,99.64495217107765,103.5,-9978.495217107797,-10364.000000000033,"Expiry payoff floor conditional on holding matching positions to expiry, no fees, carry, financing, basis, settlement or counterparty risk; not executable quote"

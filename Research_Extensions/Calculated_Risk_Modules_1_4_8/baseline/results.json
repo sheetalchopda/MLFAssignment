@@ -1,0 +1,2561 @@
+{
+  "metadata": {
+    "project_version": "2.0-reviewed",
+    "seed": 42,
+    "data_kind": "supplied synthetic teaching data",
+    "evaluation": "Retrospective holdout re-evaluation after code review; original holdouts were previously inspected. No fresh prospective test is claimed.",
+    "data_units": "Unspecified source monetary scales; only the Board budget and brief fraud costs have explicit INR units.",
+    "python": "3.12.14",
+    "packages": {
+      "numpy": "2.3.5",
+      "pandas": "2.2.3",
+      "scipy": "1.17.0",
+      "scikit-learn": "1.8.0",
+      "matplotlib": "3.10.8",
+      "joblib": "1.5.3"
+    },
+    "metric_convention": "average_precision and legacy pr_auc both mean sklearn average precision, not trapezoidal PR area.",
+    "decision_convention": "Historical educational scorecards; all release recommendations remain conditional on prospective validation.",
+    "source_fingerprints": {
+      "NovaFin Group Capstone Project.docx": "3a212b70804e45cf00a0ef5af537f4f26fc4ea49abeda178bada6019c5098c72",
+      "nova_customers.csv": "39448cbcc1671ea5fde388c061acc795edf6c05a6a836c2b43c4db523c0ce649",
+      "nova_hft_orderbook.zip": "b6d8a4d4a22b23d3026fb8330de8e7232416f6b17835aa8db09d26a839a63e1c",
+      "nova_liquidity.csv": "48f9b8653cd35488f8751ed8db4448a1e114fc3fc99c3d072756c350c59cec50",
+      "nova_loans.csv": "72fad9c125961e34d00f58e605455573d0fda2c2751ca4c4a11e358f52f6f4f4",
+      "nova_market_data.csv": "7e77417084d6aae3126f335d169f6534d51fa76a966ab84bf5a7c733c227a0d2",
+      "nova_options.csv": "093c34c5dae636bca4e0482fdb5e2b43cb5fc9c342876b73da756a84a231a094",
+      "nova_transactions.csv": "bfdd3e6e1b308fdc01e7b029c7f32119bff95f36a6561129a99f7679265cf8d0",
+      "strategic_initiatives.csv": "63ab51e71c35b4e6a50296798d75a8247c1c2118905c3a7b2786a78dacf57d93"
+    },
+    "analysis_code_fingerprints": {
+      "run_analysis.py": "941cbb937323087807af22c5294c3e1ccfd1b21226e2309ee16f86cb579b1122",
+      "classification_modules.py": "3bcfce025e7aec279fe6de87265cd2490d02cb4fc6b8c5f9cff22120d6accd6b",
+      "ml_utils.py": "b67d4de95ed1f357a6c58cf57f0ab1d8a897d0fa6f97446e4d5ef2fdb7439c2d",
+      "market_modules.py": "db6e7498a107c527b32fab99ff1a7126a28622a7ddc1df07ac1e43f1144f7883",
+      "risk_modules.py": "c4bb53032e7beac198a104f0eb40e4c698ed07d90e52da45a1de5eb46912aecc"
+    },
+    "identity_join_checks": {
+      "customer_analytics_ids_overlapping_loan_ids": 0,
+      "customer_analytics_ids_overlapping_transaction_customer_ids": 0,
+      "loan_ids_overlapping_transaction_customer_ids": 2500,
+      "interpretation": "The customer analytics file cannot be joined to lending/transactions on supplied Customer_ID. Integration is at policy level."
+    }
+  },
+  "modules": {
+    "1": {
+      "title": "Corporate finance",
+      "rows": 180,
+      "success_rate": 0.7666666666666667,
+      "selected_model": "TrainPrior",
+      "validation": {
+        "TrainPrior": {
+          "roc_auc": 0.5,
+          "average_precision": 0.7777777777777778,
+          "pr_auc": 0.7777777777777778,
+          "brier": 0.17292524005486967,
+          "log_loss": 0.529949459978377,
+          "precision": 0.7777777777777778,
+          "recall": 1.0,
+          "f1": 0.875,
+          "n": 36,
+          "positive_count": 28,
+          "positive_rate": 0.7777777777777778,
+          "threshold": 0.5,
+          "alerts": 36,
+          "confusion": {
+            "tn": 0,
+            "fp": 8,
+            "fn": 0,
+            "tp": 28
+          }
+        },
+        "Logistic": {
+          "roc_auc": 0.46875,
+          "average_precision": 0.7788680594181974,
+          "pr_auc": 0.7788680594181974,
+          "brier": 0.20267068610785482,
+          "log_loss": 0.6043710655016544,
+          "precision": 0.7647058823529411,
+          "recall": 0.9285714285714286,
+          "f1": 0.8387096774193549,
+          "n": 36,
+          "positive_count": 28,
+          "positive_rate": 0.7777777777777778,
+          "threshold": 0.5,
+          "alerts": 34,
+          "confusion": {
+            "tn": 0,
+            "fp": 8,
+            "fn": 2,
+            "tp": 26
+          }
+        },
+        "RandomForest": {
+          "roc_auc": 0.46875,
+          "average_precision": 0.8020815093529783,
+          "pr_auc": 0.8020815093529783,
+          "brier": 0.17935298793595406,
+          "log_loss": 0.5455192434577331,
+          "precision": 0.7777777777777778,
+          "recall": 1.0,
+          "f1": 0.875,
+          "n": 36,
+          "positive_count": 28,
+          "positive_rate": 0.7777777777777778,
+          "threshold": 0.5,
+          "alerts": 36,
+          "confusion": {
+            "tn": 0,
+            "fp": 8,
+            "fn": 0,
+            "tp": 28
+          }
+        }
+      },
+      "test": {
+        "roc_auc": 0.5,
+        "average_precision": 0.75,
+        "pr_auc": 0.75,
+        "brier": 0.1878429355281207,
+        "log_loss": 0.5632818150597213,
+        "precision": 0.75,
+        "recall": 1.0,
+        "f1": 0.8571428571428571,
+        "n": 36,
+        "positive_count": 27,
+        "positive_rate": 0.75,
+        "threshold": 0.5,
+        "alerts": 36,
+        "confusion": {
+          "tn": 0,
+          "fp": 9,
+          "fn": 0,
+          "tp": 27
+        }
+      },
+      "test_auc_interval": {
+        "lower": 0.5,
+        "upper": 0.5,
+        "replicates": 300,
+        "method": "95% stratified row-bootstrap interval conditional on fixed fitted model; excludes model-selection uncertainty"
+      },
+      "splits": {
+        "train": {
+          "n": 108,
+          "positives": 83
+        },
+        "validation": {
+          "n": 36,
+          "positives": 28
+        },
+        "test": {
+          "n": 36,
+          "positives": 27
+        }
+      },
+      "by_decision": {
+        "Reject": 173,
+        "Review": 7
+      },
+      "positive_npv_count": 0,
+      "mean_investment": 157.47077777777776,
+      "mean_roi_percent": 10.766888888888888,
+      "top_candidates": [
+        {
+          "Initiative_ID": 1031,
+          "Business_Unit": "Wealth",
+          "Expected_NPV": -4.633189363477356,
+          "Predicted_Success": 0.7777777777777778,
+          "Risk_Rating": "Medium",
+          "Decision": "Review"
+        },
+        {
+          "Initiative_ID": 1075,
+          "Business_Unit": "Wealth",
+          "Expected_NPV": -10.763465915713656,
+          "Predicted_Success": 0.7685185185185185,
+          "Risk_Rating": "Low",
+          "Decision": "Review"
+        },
+        {
+          "Initiative_ID": 1149,
+          "Business_Unit": "Payments",
+          "Expected_NPV": -11.766367485147974,
+          "Predicted_Success": 0.7685185185185185,
+          "Risk_Rating": "Low",
+          "Decision": "Reject"
+        },
+        {
+          "Initiative_ID": 1033,
+          "Business_Unit": "Risk Analytics",
+          "Expected_NPV": -13.320669647208916,
+          "Predicted_Success": 0.7685185185185185,
+          "Risk_Rating": "Low",
+          "Decision": "Reject"
+        },
+        {
+          "Initiative_ID": 1154,
+          "Business_Unit": "Wealth",
+          "Expected_NPV": -15.336702466109774,
+          "Predicted_Success": 0.7638888888888888,
+          "Risk_Rating": "Medium",
+          "Decision": "Review"
+        }
+      ],
+      "model_funding_gate_passed": false,
+      "decision_status": "Manual financial diligence; no automatic funding authority",
+      "sensitivity_counts": {
+        "positive_adverse": 0,
+        "positive_base": 0,
+        "positive_optimistic": 7
+      },
+      "explainability": {
+        "method": "Constant selected prior model; all feature SHAP values zero",
+        "output_scale": "probability",
+        "sample_size": 36,
+        "additivity_max_error": 0.0,
+        "important_features": [
+          {
+            "feature": "Business_Unit",
+            "mean_abs_shap": 0.0
+          },
+          {
+            "feature": "Initial_Investment",
+            "mean_abs_shap": 0.0
+          },
+          {
+            "feature": "Operating_Cost",
+            "mean_abs_shap": 0.0
+          },
+          {
+            "feature": "Business_Growth",
+            "mean_abs_shap": 0.0
+          },
+          {
+            "feature": "GDP_Growth",
+            "mean_abs_shap": 0.0
+          },
+          {
+            "feature": "Interest_Rate",
+            "mean_abs_shap": 0.0
+          },
+          {
+            "feature": "Competition_Index",
+            "mean_abs_shap": 0.0
+          }
+        ],
+        "limitations": "Independent feature intervention assumption; correlated variables can share or distort attribution. No causal interpretation."
+      },
+      "eda_correlations": {
+        "growth_vs_roi": 0.560644561998252,
+        "investment_vs_success": 0.010306661441914366
+      },
+      "assumptions": [
+        "Three annual revenues are scenario projections, not verified realized cash flows; excluded from classifier.",
+        "Annual Operating_Cost is repeated in each of three years; no terminal growth value, tax, capex or working-capital adjustments.",
+        "Discount rate max(7%, source interest rate plus four percentage points). Failure returns 35% salvage at end of year 3, discounted to time zero.",
+        "Scenario upside uses revenue +10%, cost -20%, discount -2 points; downside reverses these. Scenarios are assumptions, not confidence bounds.",
+        "Fund rule requires positive adverse expected NPV, acceptable risk and validation AUC at least 0.60. No real approval is authorized.",
+        "Train-row decision probabilities are cross-fitted; validation rows influence model choice; test rows are marked separately.",
+        "Source investment unit is unspecified and never converted into the Board crore budget."
+      ]
+    },
+    "2": {
+      "title": "Credit risk",
+      "rows": 5000,
+      "default_rate": 0.1994,
+      "selected_model": "CalibratedLogistic",
+      "selection_metric": "Lowest validation Brier loss, with train-prior comparator",
+      "validation": {
+        "TrainPrior": {
+          "roc_auc": 0.5,
+          "average_precision": 0.2,
+          "pr_auc": 0.2,
+          "brier": 0.16000044444444442,
+          "log_loss": 0.5004038147481773,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "n": 1000,
+          "positive_count": 200,
+          "positive_rate": 0.2,
+          "threshold": 0.5,
+          "alerts": 0,
+          "confusion": {
+            "tn": 800,
+            "fp": 0,
+            "fn": 200,
+            "tp": 0
+          }
+        },
+        "Logistic": {
+          "roc_auc": 0.7307750000000001,
+          "average_precision": 0.3922025294942073,
+          "pr_auc": 0.3922025294942073,
+          "brier": 0.1427320180133864,
+          "log_loss": 0.4470569116810236,
+          "precision": 0.52,
+          "recall": 0.13,
+          "f1": 0.208,
+          "n": 1000,
+          "positive_count": 200,
+          "positive_rate": 0.2,
+          "threshold": 0.5,
+          "alerts": 50,
+          "confusion": {
+            "tn": 776,
+            "fp": 24,
+            "fn": 174,
+            "tp": 26
+          }
+        },
+        "RandomForest": {
+          "roc_auc": 0.71201875,
+          "average_precision": 0.3623971206158555,
+          "pr_auc": 0.3623971206158555,
+          "brier": 0.14580981193780576,
+          "log_loss": 0.4552738477047557,
+          "precision": 0.4166666666666667,
+          "recall": 0.05,
+          "f1": 0.08928571428571429,
+          "n": 1000,
+          "positive_count": 200,
+          "positive_rate": 0.2,
+          "threshold": 0.5,
+          "alerts": 24,
+          "confusion": {
+            "tn": 786,
+            "fp": 14,
+            "fn": 190,
+            "tp": 10
+          }
+        },
+        "CalibratedLogistic": {
+          "roc_auc": 0.73065,
+          "average_precision": 0.3917266321919962,
+          "pr_auc": 0.3917266321919962,
+          "brier": 0.14271126853635244,
+          "log_loss": 0.44707247679725437,
+          "precision": 0.4772727272727273,
+          "recall": 0.105,
+          "f1": 0.1721311475409836,
+          "n": 1000,
+          "positive_count": 200,
+          "positive_rate": 0.2,
+          "threshold": 0.5,
+          "alerts": 44,
+          "confusion": {
+            "tn": 777,
+            "fp": 23,
+            "fn": 179,
+            "tp": 21
+          }
+        }
+      },
+      "test": {
+        "roc_auc": 0.7553246883606546,
+        "average_precision": 0.4461743367098141,
+        "pr_auc": 0.4461743367098141,
+        "brier": 0.1363121668051307,
+        "log_loss": 0.43209333156382673,
+        "precision": 0.6458333333333334,
+        "recall": 0.15577889447236182,
+        "f1": 0.25101214574898784,
+        "n": 1000,
+        "positive_count": 199,
+        "positive_rate": 0.199,
+        "threshold": 0.5,
+        "alerts": 48,
+        "confusion": {
+          "tn": 784,
+          "fp": 17,
+          "fn": 168,
+          "tp": 31
+        }
+      },
+      "test_auc_interval": {
+        "lower": 0.7194337793838104,
+        "upper": 0.7945354111380875,
+        "replicates": 300,
+        "method": "95% stratified row-bootstrap interval conditional on fixed fitted model; excludes model-selection uncertainty"
+      },
+      "splits": {
+        "train": {
+          "n": 3000,
+          "positives": 598
+        },
+        "validation": {
+          "n": 1000,
+          "positives": 200
+        },
+        "test": {
+          "n": 1000,
+          "positives": 199
+        }
+      },
+      "average_pd": 0.20126656368954682,
+      "total_ead_source_units": 6396528692.33,
+      "total_ecl_source_units": 374716239.09914136,
+      "weighted_ecl_rate": 0.05858118631570575,
+      "test_ecl_rate": 0.05952299001206446,
+      "decisions": {
+        "Review": 2408,
+        "Approve": 1597,
+        "Reject": 995
+      },
+      "test_decisions": {
+        "Review": 481,
+        "Approve": 309,
+        "Reject": 210
+      },
+      "types": [
+        {
+          "Customer_Type": "Corporate",
+          "loans": 1306,
+          "PD": 0.21006071219822936,
+          "ECL": 104075006.70821169
+        },
+        {
+          "Customer_Type": "Retail",
+          "loans": 3694,
+          "PD": 0.19815742509930875,
+          "ECL": 270641232.3909297
+        }
+      ],
+      "test_segment_metrics": [
+        {
+          "Customer_Type": "Corporate",
+          "roc_auc": 0.7859299516908214,
+          "average_precision": 0.4565162252677536,
+          "pr_auc": 0.4565162252677536,
+          "brier": 0.12838752515385496,
+          "log_loss": 0.4150219670063791,
+          "precision": 0.6470588235294118,
+          "recall": 0.22916666666666666,
+          "f1": 0.3384615384615385,
+          "n": 255,
+          "positive_count": 48,
+          "positive_rate": 0.18823529411764706,
+          "threshold": 0.5,
+          "alerts": 17,
+          "confusion": {
+            "tn": 201,
+            "fp": 6,
+            "fn": 37,
+            "tp": 11
+          }
+        },
+        {
+          "Customer_Type": "Retail",
+          "roc_auc": 0.7494146765669946,
+          "average_precision": 0.45012061061533903,
+          "pr_auc": 0.45012061061533903,
+          "brier": 0.13902462804147336,
+          "log_loss": 0.4379365503049665,
+          "precision": 0.6451612903225806,
+          "recall": 0.13245033112582782,
+          "f1": 0.21978021978021978,
+          "n": 745,
+          "positive_count": 151,
+          "positive_rate": 0.20268456375838925,
+          "threshold": 0.5,
+          "alerts": 31,
+          "confusion": {
+            "tn": 583,
+            "fp": 11,
+            "fn": 131,
+            "tp": 20
+          }
+        }
+      ],
+      "no_rate_test_auc_logistic": 0.7552556791447876,
+      "with_rate_test_auc_logistic": 0.7548729916749791,
+      "rate_ablation_status": "Diagnostic only; primary feature exclusion is a timing decision, not selected by test AUC",
+      "shap_status": "Approximate interventional permutation SHAP of actual selected probability model; 32 permutations and training backgrounds",
+      "important_features": [
+        {
+          "feature": "Loan_Amount",
+          "mean_abs_shap": 0.06118340389863173
+        },
+        {
+          "feature": "Credit_Score",
+          "mean_abs_shap": 0.055303019549913096
+        },
+        {
+          "feature": "Debt_to_Income",
+          "mean_abs_shap": 0.04519172022068795
+        },
+        {
+          "feature": "Annual_Income",
+          "mean_abs_shap": 0.04379513508993893
+        },
+        {
+          "feature": "Past_Default",
+          "mean_abs_shap": 0.03553749627413809
+        },
+        {
+          "feature": "Collateral_Value",
+          "mean_abs_shap": 0.018462149197862952
+        },
+        {
+          "feature": "Sector_Risk",
+          "mean_abs_shap": 0.00838389225552726
+        }
+      ],
+      "explainability": {
+        "method": "Approximate interventional permutation SHAP of actual selected probability model; 32 permutations and training backgrounds",
+        "output_scale": "probability",
+        "sample_size": 60,
+        "additivity_max_error": 1.1102230246251565e-16,
+        "important_features": [
+          {
+            "feature": "Loan_Amount",
+            "mean_abs_shap": 0.06118340389863173
+          },
+          {
+            "feature": "Credit_Score",
+            "mean_abs_shap": 0.055303019549913096
+          },
+          {
+            "feature": "Debt_to_Income",
+            "mean_abs_shap": 0.04519172022068795
+          },
+          {
+            "feature": "Annual_Income",
+            "mean_abs_shap": 0.04379513508993893
+          },
+          {
+            "feature": "Past_Default",
+            "mean_abs_shap": 0.03553749627413809
+          },
+          {
+            "feature": "Collateral_Value",
+            "mean_abs_shap": 0.018462149197862952
+          },
+          {
+            "feature": "Sector_Risk",
+            "mean_abs_shap": 0.00838389225552726
+          }
+        ],
+        "limitations": "Independent feature intervention assumption; correlated variables can share or distort attribution. No causal interpretation."
+      },
+      "calibration": [
+        {
+          "mean_probability": 0.054065467545237625,
+          "observed_rate": 0.032,
+          "n": 125
+        },
+        {
+          "mean_probability": 0.09037527846181694,
+          "observed_rate": 0.08,
+          "n": 125
+        },
+        {
+          "mean_probability": 0.12016752380126457,
+          "observed_rate": 0.136,
+          "n": 125
+        },
+        {
+          "mean_probability": 0.1496036152789327,
+          "observed_rate": 0.112,
+          "n": 125
+        },
+        {
+          "mean_probability": 0.18126388250115505,
+          "observed_rate": 0.16,
+          "n": 125
+        },
+        {
+          "mean_probability": 0.22855632884654012,
+          "observed_rate": 0.152,
+          "n": 125
+        },
+        {
+          "mean_probability": 0.31367255431426205,
+          "observed_rate": 0.4,
+          "n": 125
+        },
+        {
+          "mean_probability": 0.49574141459142435,
+          "observed_rate": 0.52,
+          "n": 125
+        }
+      ],
+      "ecl_sensitivity": [
+        {
+          "collateral_recovery": 0.5,
+          "ecl_source_units": 584784338.1047155,
+          "ecl_over_ead": 0.09142213944978052
+        },
+        {
+          "collateral_recovery": 0.7,
+          "ecl_source_units": 374716239.09914136,
+          "ecl_over_ead": 0.05858118631570575
+        },
+        {
+          "collateral_recovery": 0.9,
+          "ecl_source_units": 273078580.4922594,
+          "ecl_over_ead": 0.04269168382214944
+        }
+      ],
+      "decision_status": "Underwriting pilot with manual approval and independently defined default horizon",
+      "assumptions": [
+        "Interest_Rate excluded from underwriting features because its decision timing is not known.",
+        "Customer_ID is unique in supplied file, used as loan identifier proxy. Future multiple loans require a real Loan_ID and borrower-group split.",
+        "Default horizon is unspecified; PD is the probability of the supplied label, not established 12-month or lifetime PD.",
+        "EAD equals original Loan_Amount, not observed balance at default. LGD clips 1 - 70% collateral/EAD to [10%,90%].",
+        "ECL is a simplified scenario loss without maturity discounting or regulatory staging; not IFRS 9 impairment.",
+        "Train decisions use three-fold out-of-fold scores; separate test slice gives evaluation evidence. No automatic loan denial or approval.",
+        "Customer-type diagnostics are not a protected-characteristic fairness audit; source lacks a full fairness evaluation design."
+      ]
+    },
+    "3": {
+      "title": "Fraud",
+      "rows": 30000,
+      "fraud_rate": 0.0228,
+      "selected_model": "RandomForest",
+      "selection_metric": "Minimum validation operational cost across model and exact threshold including never/all alert",
+      "validation": {
+        "TrainPrior": {
+          "roc_auc": 0.5,
+          "average_precision": 0.021562448167191904,
+          "pr_auc": 0.021562448167191904,
+          "brier": 0.02109795964349922,
+          "log_loss": 0.10406960171861213,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "n": 6029,
+          "positive_count": 130,
+          "positive_rate": 0.021562448167191904,
+          "threshold": 0.02223375083376566,
+          "alerts": 0,
+          "confusion": {
+            "tn": 5899,
+            "fp": 0,
+            "fn": 130,
+            "tp": 0
+          },
+          "cost": 1300000.0
+        },
+        "Logistic": {
+          "roc_auc": 0.7533154250394459,
+          "average_precision": 0.0869332284350969,
+          "pr_auc": 0.0869332284350969,
+          "brier": 0.021453820374901164,
+          "log_loss": 0.09888857840231534,
+          "precision": 0.09924812030075188,
+          "recall": 0.5076923076923077,
+          "f1": 0.1660377358490566,
+          "n": 6029,
+          "positive_count": 130,
+          "positive_rate": 0.021562448167191904,
+          "threshold": 0.04052467655519381,
+          "alerts": 665,
+          "confusion": {
+            "tn": 5300,
+            "fp": 599,
+            "fn": 64,
+            "tp": 66
+          },
+          "cost": 939500.0
+        },
+        "RandomForest": {
+          "roc_auc": 0.7755760428755851,
+          "average_precision": 0.10800921507390712,
+          "pr_auc": 0.10800921507390712,
+          "brier": 0.02110048989838685,
+          "log_loss": 0.09240918241791417,
+          "precision": 0.11948529411764706,
+          "recall": 0.5,
+          "f1": 0.19287833827893175,
+          "n": 6029,
+          "positive_count": 130,
+          "positive_rate": 0.021562448167191904,
+          "threshold": 0.03711176783946902,
+          "alerts": 544,
+          "confusion": {
+            "tn": 5420,
+            "fp": 479,
+            "fn": 65,
+            "tp": 65
+          },
+          "cost": 889500.0
+        }
+      },
+      "test_at_half": {
+        "roc_auc": 0.7844888924025615,
+        "average_precision": 0.108505315678733,
+        "pr_auc": 0.108505315678733,
+        "brier": 0.023519738663327804,
+        "log_loss": 0.10122531298141352,
+        "precision": 0.15789473684210525,
+        "recall": 0.02097902097902098,
+        "f1": 0.037037037037037035,
+        "n": 5981,
+        "positive_count": 143,
+        "positive_rate": 0.023909045310148806,
+        "threshold": 0.5,
+        "alerts": 19,
+        "confusion": {
+          "tn": 5822,
+          "fp": 16,
+          "fn": 140,
+          "tp": 3
+        }
+      },
+      "threshold_selected_on_validation": 0.03711176783946902,
+      "test_at_selected_threshold": {
+        "roc_auc": 0.7844888924025615,
+        "average_precision": 0.108505315678733,
+        "pr_auc": 0.108505315678733,
+        "brier": 0.023519738663327804,
+        "log_loss": 0.10122531298141352,
+        "precision": 0.1338432122370937,
+        "recall": 0.48951048951048953,
+        "f1": 0.21021021021021022,
+        "n": 5981,
+        "positive_count": 143,
+        "positive_rate": 0.023909045310148806,
+        "threshold": 0.03711176783946902,
+        "alerts": 523,
+        "confusion": {
+          "tn": 5385,
+          "fp": 453,
+          "fn": 73,
+          "tp": 70
+        }
+      },
+      "holdout_cost_inr": 956500.0,
+      "never_flag_cost_inr": 1430000.0,
+      "flag_all_cost_inr": 2919000.0,
+      "holdout_alert_count": 523,
+      "test_anomaly_pr_auc": 0.07972728218623064,
+      "test_anomaly_roc_auc": 0.7276668175948752,
+      "anomaly_at_validation_matched_budget": {
+        "validation_alert_rate_target": 0.09023055233040306,
+        "test_alerts": 503,
+        "test_cost": 1198500.0,
+        "confusion": {
+          "tn": 5381,
+          "fp": 457,
+          "fn": 97,
+          "tp": 46
+        }
+      },
+      "cost_savings_inr": 473500.0,
+      "cost_savings_fraction": 0.3311188811188811,
+      "savings_day_bootstrap_interval": {
+        "lower": 335687.5,
+        "upper": 633187.4999999997,
+        "days": 122,
+        "method": "300 resampled complete test days; conditional model, does not include selection uncertainty or fraud-label latency"
+      },
+      "splits": {
+        "train": {
+          "n": 17990,
+          "positives": 411,
+          "start": "2025-01-01 00:00:00",
+          "end": "2025-12-30 23:44:58.529951"
+        },
+        "validation": {
+          "n": 6029,
+          "positives": 130,
+          "start": "2025-12-31 00:14:06.748224944",
+          "end": "2026-05-01 23:31:46.503550120"
+        },
+        "test": {
+          "n": 5981,
+          "positives": 143,
+          "start": "2026-05-02 00:00:54.721824064",
+          "end": "2026-08-31 00:00:00"
+        }
+      },
+      "base_fit_rows": 13493,
+      "calibration_rows": 4497,
+      "cost_sensitivity": [
+        {
+          "miss_cost": 5000,
+          "false_cost": 500,
+          "validation_threshold": 0.10955127649216578,
+          "test_cost": 623000.0,
+          "test_never_flag_cost": 715000.0
+        },
+        {
+          "miss_cost": 10000,
+          "false_cost": 250,
+          "validation_threshold": 0.019359208366477563,
+          "test_cost": 797250.0,
+          "test_never_flag_cost": 1430000.0
+        },
+        {
+          "miss_cost": 10000,
+          "false_cost": 500,
+          "validation_threshold": 0.03711176783946902,
+          "test_cost": 956500.0,
+          "test_never_flag_cost": 1430000.0
+        },
+        {
+          "miss_cost": 10000,
+          "false_cost": 1000,
+          "validation_threshold": 0.10955127649216578,
+          "test_cost": 1246000.0,
+          "test_never_flag_cost": 1430000.0
+        },
+        {
+          "miss_cost": 20000,
+          "false_cost": 500,
+          "validation_threshold": 0.019359208366477563,
+          "test_cost": 1594500.0,
+          "test_never_flag_cost": 2860000.0
+        }
+      ],
+      "decision_status": "Monitored investigation pilot; automatic blocking not justified",
+      "assumptions": [
+        "Chronological complete-date train/validation/test splits. Training is divided into earlier model fit and later sigmoid calibration.",
+        "Fraud labels are assumed mature at each cut; the file supplies no investigation/label delay. Historical average/frequency are assumed known at transaction time.",
+        "False negative costs INR10000 and false positive INR500 from the brief; true-positive investigation costs and varying losses are omitted.",
+        "Exact threshold search includes no alerts and all alerts. Ties prefer fewer alerts. Validation chooses both model and threshold.",
+        "Isolation Forest fits no labels, then receives the same validation alert-rate budget; test alert counts can differ under drift.",
+        "Repeated customers across time are allowed because prediction is future transactions for existing customers; this does not assess new-customer generalization."
+      ]
+    },
+    "4": {
+      "title": "Customer analytics",
+      "rows": 5000,
+      "observed_churn_rate": 0.0178,
+      "churn_model": "Logistic",
+      "churn_validation": {
+        "TrainPrior": {
+          "roc_auc": 0.5,
+          "average_precision": 0.018,
+          "pr_auc": 0.018,
+          "brier": 0.017676111111111104,
+          "log_loss": 0.0901531041578924,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "n": 1000,
+          "positive_count": 18,
+          "positive_rate": 0.018,
+          "threshold": 0.5,
+          "alerts": 0,
+          "confusion": {
+            "tn": 982,
+            "fp": 0,
+            "fn": 18,
+            "tp": 0
+          }
+        },
+        "Logistic": {
+          "roc_auc": 0.5755261371350984,
+          "average_precision": 0.03593410661856063,
+          "pr_auc": 0.03593410661856063,
+          "brier": 0.01764815123821356,
+          "log_loss": 0.0892869656052145,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "n": 1000,
+          "positive_count": 18,
+          "positive_rate": 0.018,
+          "threshold": 0.5,
+          "alerts": 0,
+          "confusion": {
+            "tn": 982,
+            "fp": 0,
+            "fn": 18,
+            "tp": 0
+          }
+        },
+        "RandomForest": {
+          "roc_auc": 0.506336275175379,
+          "average_precision": 0.017969251307806827,
+          "pr_auc": 0.017969251307806827,
+          "brier": 0.017939496049645558,
+          "log_loss": 0.0943766411444159,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "n": 1000,
+          "positive_count": 18,
+          "positive_rate": 0.018,
+          "threshold": 0.5,
+          "alerts": 0,
+          "confusion": {
+            "tn": 982,
+            "fp": 0,
+            "fn": 18,
+            "tp": 0
+          }
+        },
+        "CalibratedLogistic": {
+          "roc_auc": 0.5399411631590858,
+          "average_precision": 0.028863975523738438,
+          "pr_auc": 0.028863975523738438,
+          "brier": 0.01766820272799486,
+          "log_loss": 0.08994248137098243,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "n": 1000,
+          "positive_count": 18,
+          "positive_rate": 0.018,
+          "threshold": 0.5,
+          "alerts": 0,
+          "confusion": {
+            "tn": 982,
+            "fp": 0,
+            "fn": 18,
+            "tp": 0
+          }
+        }
+      },
+      "churn_test": {
+        "roc_auc": 0.4152523195293053,
+        "average_precision": 0.016266384908945372,
+        "pr_auc": 0.016266384908945372,
+        "brier": 0.01777371455259557,
+        "log_loss": 0.09299104346692315,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "n": 1000,
+        "positive_count": 18,
+        "positive_rate": 0.018,
+        "threshold": 0.5,
+        "alerts": 0,
+        "confusion": {
+          "tn": 982,
+          "fp": 0,
+          "fn": 18,
+          "tp": 0
+        }
+      },
+      "churn_test_auc_interval": {
+        "lower": 0.27539177415704913,
+        "upper": 0.5712194501018331,
+        "replicates": 300,
+        "method": "95% stratified row-bootstrap interval conditional on fixed fitted model; excludes model-selection uncertainty"
+      },
+      "churn_calibration": "Unweighted models and train-only 3-fold sigmoid-calibrated logistic candidate compared; validation not used for fitting calibration",
+      "splits": {
+        "train": {
+          "n": 3000,
+          "positives": 53
+        },
+        "validation": {
+          "n": 1000,
+          "positives": 18
+        },
+        "test": {
+          "n": 1000,
+          "positives": 18
+        }
+      },
+      "clv_models_validation": {
+        "TrainMedian": {
+          "mae": 32859.97088,
+          "r2": -0.08058015242899841
+        },
+        "Ridge": {
+          "mae": 456.0806438920669,
+          "r2": 0.9998238977883749
+        },
+        "RandomForest": {
+          "mae": 4730.193472515561,
+          "r2": 0.9560552952355478
+        }
+      },
+      "clv_selected": "Ridge",
+      "clv_test_mae": 456.44213032159996,
+      "clv_test_r2": 0.9998135174993935,
+      "churn_targeting_gate_passed": false,
+      "targeting_method": "CLV only controlled experiment",
+      "top1000_avg_churn_score": 0.01939938616459047,
+      "top1000_value_at_risk_units": 2727918.5580079397,
+      "top1000_count": 1000,
+      "test_top20pct_churn_capture": 0.2222222222222222,
+      "segments": {
+        "Priority retention": 1289,
+        "Low-cost intervention": 1260,
+        "Protect": 1246,
+        "Maintain": 1205
+      },
+      "decision_status": "Limited randomized value-focused contact experiment; no demonstrated retention uplift",
+      "assumptions": [
+        "Estimated_CLV is a supplied synthetic benchmark of unknown horizon, not audited realized lifetime profit. Near-perfect prediction may reveal the data generator.",
+        "No quote/snapshot date or current active-customer status exists; the contact list demonstrates an assumed pre-outcome historical cohort and must not be sent as a live campaign.",
+        "Current churn labels never determine eligibility or ranking. Model score times CLV is an expected-value proxy, not causal retention benefit.",
+        "Churn targeting requires validation AUC at least .60 and AP at least 1.2 times the prior baseline. Otherwise use CLV-only prioritization for a randomized controlled experiment.",
+        "Median segment cutoffs are learned from cross-fitted training scores; test and validation cutoffs do not determine segmentation.",
+        "Exactly 1000 records are ranked deterministically with Customer_ID breaking ties. No outreach is sent by this code.",
+        "Customer analytics identifiers do not join to the loan/transaction ID range; integration is at Board policy level, not person-level linkage."
+      ]
+    },
+    "5": {
+      "title": "Equity forecasting and delayed stock ranking",
+      "selected_model": "Training-mean baseline",
+      "selected_ml_model": "Ridge",
+      "validation": {
+        "Zero-return baseline": {
+          "mae": 0.033284837089554174,
+          "rmse": 0.04136494836715131,
+          "r2": -0.009564499536648396,
+          "rank_ic": null
+        },
+        "Training-mean baseline": {
+          "mae": 0.033165697164398295,
+          "rmse": 0.04120664523184272,
+          "r2": -0.001852104254317144,
+          "rank_ic": null
+        },
+        "Ridge": {
+          "mae": 0.03321958402189736,
+          "rmse": 0.04130828054228542,
+          "r2": -0.006800292677095365,
+          "rank_ic": -0.028773584905660374
+        },
+        "RandomForest": {
+          "mae": 0.03343247436460233,
+          "rmse": 0.04153585553712727,
+          "r2": -0.01792415006410386,
+          "rank_ic": 0.022220350404312656
+        }
+      },
+      "test_by_model": {
+        "Zero-return baseline": {
+          "mae": 0.031539148945701645,
+          "rmse": 0.03939405486351875,
+          "r2": -0.006352248162881269,
+          "rank_ic": null
+        },
+        "Training-mean baseline": {
+          "mae": 0.031470786336730804,
+          "rmse": 0.039279282148629455,
+          "r2": -0.0004968709710091446,
+          "rank_ic": null
+        },
+        "Ridge": {
+          "mae": 0.03156045692481085,
+          "rmse": 0.03940968949655645,
+          "r2": -0.007151204776512987,
+          "rank_ic": -0.022589910089910088
+        },
+        "RandomForest": {
+          "mae": 0.03205262663039497,
+          "rmse": 0.040053719080990875,
+          "r2": -0.04033772052482454,
+          "rank_ic": -0.03297952047952046
+        }
+      },
+      "test": {
+        "mae": 0.031470786336730804,
+        "rmse": 0.039279282148629455,
+        "r2": -0.0004968709710091446,
+        "rank_ic": null,
+        "samples": 4290
+      },
+      "ml_challenger_test": {
+        "mae": 0.03156045692481085,
+        "rmse": 0.03940968949655645,
+        "r2": -0.007151204776512987,
+        "rank_ic": -0.022589910089910088
+      },
+      "test_rebalance_dates": 58,
+      "top5_net_total_return": 0.07376414449357926,
+      "equal15_net_total_return": 0.17503229870202874,
+      "equal15_gross_total_return_for_ranking_reference": 0.1794700126476656,
+      "top5_gross_total_return": 0.09552092174750082,
+      "validation_ml_beats_baseline_mae": false,
+      "validation_ml_positive_rank_ic": false,
+      "splits": {
+        "train": {
+          "rows": 13815,
+          "feature_first_date": "2021-02-26",
+          "feature_last_date": "2024-09-06",
+          "last_target_end_date": "2024-09-16"
+        },
+        "validation": {
+          "rows": 3180,
+          "feature_first_date": "2024-09-17",
+          "feature_last_date": "2025-07-09",
+          "last_target_end_date": "2025-07-17"
+        },
+        "test": {
+          "rows": 4290,
+          "feature_first_date": "2025-07-18",
+          "feature_last_date": "2026-08-21",
+          "last_target_end_date": "2026-08-31"
+        }
+      },
+      "quality": {
+        "ohlc_inconsistent_rows": 11419,
+        "ohlc_inconsistent_fraction": 0.5224891329215282,
+        "duplicated_ticker_dates": 0,
+        "macro_cross_section_consistency": {
+          "Market_Return": {
+            "dates_with_multiple_values": 1457,
+            "median_distinct_values_per_date": 15.0
+          },
+          "GDP_Growth": {
+            "dates_with_multiple_values": 1457,
+            "median_distinct_values_per_date": 15.0
+          },
+          "Interest_Rate": {
+            "dates_with_multiple_values": 1457,
+            "median_distinct_values_per_date": 15.0
+          },
+          "VIX": {
+            "dates_with_multiple_values": 1457,
+            "median_distinct_values_per_date": 15.0
+          }
+        },
+        "treatment": "Use Close and Volume only with derived close-based signals; exclude OHLC and incoherent shared-macro fields; do not repair invented prices",
+        "first_20_sessions_excluded_from_model": 20
+      },
+      "recommendation": "Research only; data quality defects and weak evidence do not establish tradable stock-selection alpha",
+      "assumptions": [
+        "Feature clock is close of session t; execute at the close of t+1; hold through close t+6",
+        "Target = Close(t+6)/Close(t+1)-1; six-session purges prevent label overlap across split boundaries",
+        "Return, 20-session momentum and volatility are recomputed per ticker from past Close; initial 20 sessions omitted",
+        "Open/High/Low and shared macro fields excluded because of observed financial consistency defects",
+        "Forecast champion competes with zero and training-mean baselines; top-five and ML portfolio remain named ML challengers",
+        "Top-five and equal-weight results both incur identical traded-notional costs and final liquidation",
+        "The former test sample has been inspected in the earlier project; this revision is a held-back rerun, not fresh external validation",
+        "One-session close execution is a conservative research convention; real closing-auction fills and market impact remain unverified"
+      ]
+    },
+    "6": {
+      "title": "Portfolio optimization with drift and self-financing costs",
+      "strategies": {
+        "Equal weight": {
+          "annualized_net_return": 0.15045825465358487,
+          "annualized_volatility": 0.07790386440496011,
+          "sharpe_rf0": 1.8384620798581681,
+          "max_drawdown": -0.0385103647975964,
+          "historical_var_95_daily": 0.007990952921916754,
+          "historical_expected_shortfall_95_daily": 0.01005135520641418,
+          "total_return": 0.17503229870202874,
+          "days": 290,
+          "transactions_cost_bps_per_turnover": 10,
+          "total_gross_traded_notional_per_NAV": 3.7685322192948587
+        },
+        "Markowitz (historical)": {
+          "annualized_net_return": 0.14144901946844168,
+          "annualized_volatility": 0.15564791485942,
+          "sharpe_rf0": 0.9278221066561794,
+          "max_drawdown": -0.11018771798158944,
+          "historical_var_95_daily": 0.015575283087227065,
+          "historical_expected_shortfall_95_daily": 0.02001388303037618,
+          "total_return": 0.16444933629929204,
+          "days": 290,
+          "transactions_cost_bps_per_turnover": 10,
+          "total_gross_traded_notional_per_NAV": 29.349307841993504
+        },
+        "ML-optimized": {
+          "annualized_net_return": 0.10311016567182851,
+          "annualized_volatility": 0.13662757829021874,
+          "sharpe_rf0": 0.7863087482556448,
+          "max_drawdown": -0.0991784207399381,
+          "historical_var_95_daily": 0.013447440418287632,
+          "historical_expected_shortfall_95_daily": 0.01632624308808178,
+          "total_return": 0.11955528483642452,
+          "days": 290,
+          "transactions_cost_bps_per_turnover": 10,
+          "total_gross_traded_notional_per_NAV": 15.161945122026948
+        }
+      },
+      "rebalance_dates": 58,
+      "cost_sensitivity": {
+        "0": {
+          "Equal weight": {
+            "annualized_net_return": 0.15423289507258242,
+            "annualized_volatility": 0.07781088216849848,
+            "sharpe_rf0": 1.8826866728759937,
+            "max_drawdown": -0.03844726058289205,
+            "historical_var_95_daily": 0.007990952921916754,
+            "historical_expected_shortfall_95_daily": 0.010047168821749638,
+            "total_return": 0.1794700126476656,
+            "days": 290,
+            "transactions_cost_bps_per_turnover": 0,
+            "total_gross_traded_notional_per_NAV": 3.769596002111345
+          },
+          "Markowitz (historical)": {
+            "annualized_net_return": 0.1709437305185455,
+            "annualized_volatility": 0.15569704828927547,
+            "sharpe_rf0": 1.0915217618628514,
+            "max_drawdown": -0.10947292600773795,
+            "historical_var_95_daily": 0.015498537262147477,
+            "historical_expected_shortfall_95_daily": 0.019899737578688088,
+            "total_return": 0.19914257630545706,
+            "days": 290,
+            "transactions_cost_bps_per_turnover": 0,
+            "total_gross_traded_notional_per_NAV": 29.358389546436534
+          },
+          "ML-optimized": {
+            "annualized_net_return": 0.11774274810560725,
+            "annualized_volatility": 0.13661310466413432,
+            "sharpe_rf0": 0.8828752026029552,
+            "max_drawdown": -0.0960143407227737,
+            "historical_var_95_daily": 0.013405939280872354,
+            "historical_expected_shortfall_95_daily": 0.016287112313241425,
+            "total_return": 0.13666243262558941,
+            "days": 290,
+            "transactions_cost_bps_per_turnover": 0,
+            "total_gross_traded_notional_per_NAV": 15.165089367805987
+          },
+          "ML top five": {
+            "annualized_net_return": 0.08250273215297632,
+            "annualized_volatility": 0.1254674692021276,
+            "sharpe_rf0": 0.6944686168318744,
+            "max_drawdown": -0.07496074882768444,
+            "historical_var_95_daily": 0.01314917536089224,
+            "historical_expected_shortfall_95_daily": 0.016186855058939006,
+            "total_return": 0.09552092174750082,
+            "days": 290,
+            "transactions_cost_bps_per_turnover": 0,
+            "total_gross_traded_notional_per_NAV": 20.057619575166356
+          }
+        },
+        "5": {
+          "Equal weight": {
+            "annualized_net_return": 0.1523440207938247,
+            "annualized_volatility": 0.07785461922485748,
+            "sharpe_rf0": 1.8606240427048188,
+            "max_drawdown": -0.03847881243276319,
+            "historical_var_95_daily": 0.007990952921916754,
+            "historical_expected_shortfall_95_daily": 0.01004926208385267,
+            "total_return": 0.17724905461280893,
+            "days": 290,
+            "transactions_cost_bps_per_turnover": 5,
+            "total_gross_traded_notional_per_NAV": 3.7690632145232756
+          },
+          "Markowitz (historical)": {
+            "annualized_net_return": 0.15610234280552415,
+            "annualized_volatility": 0.15566169055561993,
+            "sharpe_rf0": 1.0097421569853342,
+            "max_drawdown": -0.10983038694783143,
+            "historical_var_95_daily": 0.015544134387909742,
+            "historical_expected_shortfall_95_daily": 0.019956825664931985,
+            "total_return": 0.18166866845727347,
+            "days": 290,
+            "transactions_cost_bps_per_turnover": 5,
+            "total_gross_traded_notional_per_NAV": 29.353846372743867
+          },
+          "ML-optimized": {
+            "annualized_net_return": 0.11040226983332313,
+            "annualized_volatility": 0.13661654224781727,
+            "sharpe_rf0": 0.8346076570559336,
+            "max_drawdown": -0.09759777460042751,
+            "historical_var_95_daily": 0.013430916112759988,
+            "historical_expected_shortfall_95_daily": 0.016305935019681733,
+            "total_return": 0.12807633216531222,
+            "days": 290,
+            "transactions_cost_bps_per_turnover": 5,
+            "total_gross_traded_notional_per_NAV": 15.163516288314694
+          },
+          "ML top five": {
+            "annualized_net_return": 0.07310957930768325,
+            "annualized_volatility": 0.12539148105705267,
+            "sharpe_rf0": 0.62529147785434,
+            "max_drawdown": -0.07556096992665906,
+            "historical_var_95_daily": 0.01314917536089224,
+            "historical_expected_shortfall_95_daily": 0.016227464967861604,
+            "total_return": 0.08458851969016967,
+            "days": 290,
+            "transactions_cost_bps_per_turnover": 5,
+            "total_gross_traded_notional_per_NAV": 20.05617889534564
+          }
+        },
+        "10": {
+          "Equal weight": {
+            "annualized_net_return": 0.15045825465358487,
+            "annualized_volatility": 0.07790386440496011,
+            "sharpe_rf0": 1.8384620798581681,
+            "max_drawdown": -0.0385103647975964,
+            "historical_var_95_daily": 0.007990952921916754,
+            "historical_expected_shortfall_95_daily": 0.01005135520641418,
+            "total_return": 0.17503229870202874,
+            "days": 290,
+            "transactions_cost_bps_per_turnover": 10,
+            "total_gross_traded_notional_per_NAV": 3.7685322192948587
+          },
+          "Markowitz (historical)": {
+            "annualized_net_return": 0.14144901946844168,
+            "annualized_volatility": 0.15564791485942,
+            "sharpe_rf0": 0.9278221066561794,
+            "max_drawdown": -0.11018771798158944,
+            "historical_var_95_daily": 0.015575283087227065,
+            "historical_expected_shortfall_95_daily": 0.02001388303037618,
+            "total_return": 0.16444933629929204,
+            "days": 290,
+            "transactions_cost_bps_per_turnover": 10,
+            "total_gross_traded_notional_per_NAV": 29.349307841993504
+          },
+          "ML-optimized": {
+            "annualized_net_return": 0.10311016567182851,
+            "annualized_volatility": 0.13662757829021874,
+            "sharpe_rf0": 0.7863087482556448,
+            "max_drawdown": -0.0991784207399381,
+            "historical_var_95_daily": 0.013447440418287632,
+            "historical_expected_shortfall_95_daily": 0.01632624308808178,
+            "total_return": 0.11955528483642452,
+            "days": 290,
+            "transactions_cost_bps_per_turnover": 10,
+            "total_gross_traded_notional_per_NAV": 15.161945122026948
+          },
+          "ML top five": {
+            "annualized_net_return": 0.0637970124639553,
+            "annualized_volatility": 0.12533000934298957,
+            "sharpe_rf0": 0.5559760125795572,
+            "max_drawdown": -0.07616088005257271,
+            "historical_var_95_daily": 0.01314917536089224,
+            "historical_expected_shortfall_95_daily": 0.01626806664673809,
+            "total_return": 0.07376414449357926,
+            "days": 290,
+            "transactions_cost_bps_per_turnover": 10,
+            "total_gross_traded_notional_per_NAV": 20.054739418778254
+          }
+        },
+        "25": {
+          "Equal weight": {
+            "annualized_net_return": 0.14481954810107345,
+            "annualized_volatility": 0.0780844580077759,
+            "sharpe_rf0": 1.7714334204873485,
+            "max_drawdown": -0.03860502503446428,
+            "historical_var_95_daily": 0.008319880404557967,
+            "historical_expected_shortfall_95_daily": 0.01010589056805317,
+            "total_return": 0.16840715735111322,
+            "days": 290,
+            "transactions_cost_bps_per_turnover": 25,
+            "total_gross_traded_notional_per_NAV": 3.7669424712687194
+          },
+          "Markowitz (historical)": {
+            "annualized_net_return": 0.09859371222977487,
+            "annualized_volatility": 0.15573584613798394,
+            "sharpe_rf0": 0.6815607056357825,
+            "max_drawdown": -0.11968316722675676,
+            "historical_var_95_daily": 0.015575283087227065,
+            "historical_expected_shortfall_95_daily": 0.02018487132093533,
+            "total_return": 0.11428192495671641,
+            "days": 290,
+            "transactions_cost_bps_per_turnover": 25,
+            "total_gross_traded_notional_per_NAV": 29.335720054667103
+          },
+          "ML-optimized": {
+            "annualized_net_return": 0.08152055333050923,
+            "annualized_volatility": 0.13670616582960998,
+            "sharpe_rf0": 0.641302574047444,
+            "max_drawdown": -0.10390368685629181,
+            "historical_var_95_daily": 0.013447440418287632,
+            "historical_expected_shortfall_95_daily": 0.016393715914210873,
+            "total_return": 0.09437712204506155,
+            "days": 290,
+            "transactions_cost_bps_per_turnover": 25,
+            "total_gross_traded_notional_per_NAV": 15.15738486929003
+          },
+          "ML top five": {
+            "annualized_net_return": 0.036335391480579515,
+            "annualized_volatility": 0.12523276580580875,
+            "sharpe_rf0": 0.347434040673374,
+            "max_drawdown": -0.08376114552626457,
+            "historical_var_95_daily": 0.01314917536089224,
+            "historical_expected_shortfall_95_daily": 0.01638982239307866,
+            "total_return": 0.04192793295686803,
+            "days": 290,
+            "transactions_cost_bps_per_turnover": 25,
+            "total_gross_traded_notional_per_NAV": 20.05070155556349
+          }
+        },
+        "50": {
+          "Equal weight": {
+            "annualized_net_return": 0.13548327177052144,
+            "annualized_volatility": 0.0784936691318224,
+            "sharpe_rf0": 1.6582314000989893,
+            "max_drawdown": -0.0387797469831509,
+            "historical_var_95_daily": 0.00836164251981889,
+            "historical_expected_shortfall_95_daily": 0.010280704185063964,
+            "total_return": 0.15744841827486455,
+            "days": 290,
+            "transactions_cost_bps_per_turnover": 50,
+            "total_gross_traded_notional_per_NAV": 3.7643168156107145
+          },
+          "Markowitz (historical)": {
+            "annualized_net_return": 0.030712540434927105,
+            "annualized_volatility": 0.1563105369868162,
+            "sharpe_rf0": 0.2714999654890192,
+            "max_drawdown": -0.14534975239753312,
+            "historical_var_95_daily": 0.015575283087227065,
+            "historical_expected_shortfall_95_daily": 0.020469242218897572,
+            "total_return": 0.03542493802373281,
+            "days": 290,
+            "transactions_cost_bps_per_turnover": 50,
+            "total_gross_traded_notional_per_NAV": 29.313166110700582
+          },
+          "ML-optimized": {
+            "annualized_net_return": 0.04647459025320644,
+            "annualized_volatility": 0.13698800825078006,
+            "sharpe_rf0": 0.39974380637956053,
+            "max_drawdown": -0.11172387900744152,
+            "historical_var_95_daily": 0.013447440418287632,
+            "historical_expected_shortfall_95_daily": 0.016505958023117037,
+            "total_return": 0.053667654792264985,
+            "days": 290,
+            "transactions_cost_bps_per_turnover": 50,
+            "total_gross_traded_notional_per_NAV": 15.14988374801566
+          },
+          "ML top five": {
+            "annualized_net_return": -0.007889218946905863,
+            "annualized_volatility": 0.12536121254705335,
+            "sharpe_rf0": -0.0006903869995290216,
+            "max_drawdown": -0.11577091855693988,
+            "historical_var_95_daily": 0.01314917536089224,
+            "historical_expected_shortfall_95_daily": 0.016592584874617997,
+            "total_return": -0.009073450661646554,
+            "days": 290,
+            "transactions_cost_bps_per_turnover": 50,
+            "total_gross_traded_notional_per_NAV": 20.044610321458798
+          }
+        }
+      },
+      "ml_minus_equal_annualized_mean_difference_95pct_block_interval": [
+        -0.2611889560491853,
+        0.18310727541180655
+      ],
+      "block_bootstrap_sessions": 20,
+      "block_bootstrap_replicates": 500,
+      "test_start": "2025-07-22",
+      "test_end": "2026-08-31",
+      "solver_fallbacks": 0,
+      "recommendation": "Maintain diversified benchmark exposure as the reference; require fresh executable evidence before active ML allocation",
+      "assumptions": [
+        "Exactly 60 close-return observations ending at signal t estimate five-session covariance and historical mean",
+        "Signal t becomes holdings at t+1 close, after a full session; covariance/weights do not use that future close",
+        "Buy-and-hold portfolio weights drift between five-session rebalances; share counts remain fixed and turnover uses actual pretrade weights",
+        "Long-only fully invested portfolios; 35% maximum target stock weight; drift can temporarily exceed this target cap",
+        "Self-financing cost alpha solves alpha + c*sum(abs(alpha*target-pretrade)) = 1",
+        "10 bp per unit of actual buy-plus-sell notional is the prespecified base; 0/5/25/50 bp are sensitivity scenarios, not tuned choices",
+        "Final positions are liquidated with the same per-notional fee; initial wealth of one is included in drawdown high-water marks",
+        "Sharpe assumes zero risk-free rate and 252 sessions; VaR is an empirical daily loss quantile and ES is the mean loss beyond that quantile; neither is a regulatory estimate",
+        "A non-survivorship-adjusted synthetic 15-stock panel cannot establish real-world alpha"
+      ]
+    },
+    "7": {
+      "title": "Supplementary treasury and liquidity risk",
+      "rows": 1216,
+      "selected_model": "Training median",
+      "selected_ml_model": "Ridge",
+      "validation": {
+        "Training mean": {
+          "mae": 343.15112459508947,
+          "rmse": 436.07003754619893,
+          "r2": -0.00056666141877737
+        },
+        "Training median": {
+          "mae": 343.0582773109243,
+          "rmse": 436.0183802219656,
+          "r2": -0.00032961906057282775
+        },
+        "Ridge": {
+          "mae": 346.97396619357323,
+          "rmse": 438.9872130703668,
+          "r2": -0.01399841026281523
+        },
+        "HistGradientBoost": {
+          "mae": 382.20127726382236,
+          "rmse": 475.6628204132805,
+          "r2": -0.19050698282228207
+        },
+        "Persistence": {
+          "mae": 498.9946218487395,
+          "rmse": 641.4435615695207,
+          "r2": -1.1649627798655238
+        }
+      },
+      "test_by_model": {
+        "Training mean": {
+          "mae": 371.9962008835698,
+          "rmse": 463.9125280347008,
+          "r2": -0.008125864824360063
+        },
+        "Training median": {
+          "mae": 371.82102510460254,
+          "rmse": 463.6979094500506,
+          "r2": -0.007193307561603524
+        },
+        "Ridge": {
+          "mae": 379.8124787700681,
+          "rmse": 471.89316765089177,
+          "r2": -0.043109580879608256
+        },
+        "HistGradientBoost": {
+          "mae": 384.93286238743974,
+          "rmse": 480.88596232214985,
+          "r2": -0.08324515397510224
+        },
+        "Persistence": {
+          "mae": 507.1165690376569,
+          "rmse": 644.90781529945,
+          "r2": -0.9482192735416783
+        }
+      },
+      "test_mae": 371.82102510460254,
+      "test_rmse": 463.6979094500506,
+      "test_naive_last_gap_mae": 507.1165690376569,
+      "test_training_mean_mae": 371.9962008835698,
+      "test_training_median_mae": 371.82102510460254,
+      "validation_ml_beats_constant_baseline": false,
+      "gap_95th_percentile_source_units": 1233.5675,
+      "stressed_gap_p95_source_units": 2224.4419,
+      "buffer_coverage_min_under_stress": 3.9310306130640953,
+      "stress_exceedances": 0,
+      "stress_scenarios": [
+        {
+          "Scenario": "No added stress",
+          "Outflow_Increase": 0.0,
+          "Inflow_Reduction": 0.0,
+          "Gap_95th_Percentile": 1183.802,
+          "Minimum_Coverage_Positive_Gap": 6.613425011043174,
+          "Buffer_Exceedances": 0,
+          "Maximum_Shortfall": 0.0
+        },
+        {
+          "Scenario": "Base stress",
+          "Outflow_Increase": 0.2,
+          "Inflow_Reduction": 0.15,
+          "Gap_95th_Percentile": 2224.4419,
+          "Minimum_Coverage_Positive_Gap": 3.9310306130640953,
+          "Buffer_Exceedances": 0,
+          "Maximum_Shortfall": 0.0
+        },
+        {
+          "Scenario": "Severe stress",
+          "Outflow_Increase": 0.4,
+          "Inflow_Reduction": 0.3,
+          "Gap_95th_Percentile": 3264.8952000000004,
+          "Minimum_Coverage_Positive_Gap": 2.7780392845856987,
+          "Buffer_Exceedances": 0,
+          "Maximum_Shortfall": 0.0
+        },
+        {
+          "Scenario": "Extreme sensitivity",
+          "Outflow_Increase": 1.0,
+          "Inflow_Reduction": 0.5,
+          "Gap_95th_Percentile": 5955.336499999999,
+          "Minimum_Coverage_Positive_Gap": 1.6062976238935525,
+          "Buffer_Exceedances": 0,
+          "Maximum_Shortfall": 0.0
+        }
+      ],
+      "splits": {
+        "train": {
+          "rows": 716,
+          "feature_first_date": "2022-01-31",
+          "feature_last_date": "2024-10-28",
+          "last_target_date": "2024-10-29"
+        },
+        "validation": {
+          "rows": 238,
+          "feature_first_date": "2024-10-30",
+          "feature_last_date": "2025-09-26",
+          "last_target_date": "2025-09-29"
+        },
+        "test": {
+          "rows": 239,
+          "feature_first_date": "2025-09-30",
+          "feature_last_date": "2026-08-28",
+          "last_target_date": "2026-08-31"
+        }
+      },
+      "recommendation": "Use the validation-selected forecast including simple baselines; treasury stress policy is separate from forecast complexity",
+      "assumptions": [
+        "Supplementary Module 7 uses the supplied file; no Module 8 task was invented",
+        "End-of-day t features forecast next observed business-day gap; last train and validation targets are purged at boundaries",
+        "Constant training-mean and median forecasts compete with persistence and ML using validation MAE",
+        "Same-day accounting stress is separate from next-day model forecasting; positive gap means funding shortfall before buffer",
+        "Base stress adds 20% of expected outflows and removes 15% of inflows; severe and extreme assumptions are sensitivities",
+        "Coverage is undefined for non-positive stressed gaps and explicitly marked as no positive funding need",
+        "The supplied Liquidity_Buffer is a synthetic balance-sheet measure, not regulatory LCR or a forecast of cumulative 30-day outflows",
+        "Previously viewed historical test rows provide retrospective regression evidence; fresh external validation is still required",
+        "Source monetary units and timing of realized inflows/outflows require confirmation; this data does not derive a crore capital reserve"
+      ]
+    },
+    "9": {
+      "title": "HFT event classification and execution feasibility",
+      "rows": 120000,
+      "trading_days": 20,
+      "class_rates": {
+        "DOWN": 0.4191166666666667,
+        "UP": 0.41704166666666664,
+        "FLAT": 0.16384166666666666
+      },
+      "selected_model": "Logistic",
+      "model_validation": {
+        "Most frequent": {
+          "n": 24047,
+          "accuracy": 0.42616542604067037,
+          "balanced_accuracy": 0.3333333333333333,
+          "macro_f1": 0.19921271322350198,
+          "log_loss": 20.683094486481785,
+          "confusion_matrix": [
+            [
+              10248,
+              0,
+              0
+            ],
+            [
+              3845,
+              0,
+              0
+            ],
+            [
+              9954,
+              0,
+              0
+            ]
+          ],
+          "confusion_matrix_label_order": [
+            "DOWN",
+            "FLAT",
+            "UP"
+          ],
+          "per_class": {
+            "DOWN": {
+              "precision": 0.42616542604067037,
+              "recall": 1.0,
+              "f1-score": 0.5976381396705059,
+              "support": 10248.0
+            },
+            "FLAT": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 3845.0
+            },
+            "UP": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 9954.0
+            },
+            "accuracy": 0.42616542604067037,
+            "macro avg": {
+              "precision": 0.1420551420135568,
+              "recall": 0.3333333333333333,
+              "f1-score": 0.19921271322350198,
+              "support": 24047.0
+            },
+            "weighted avg": {
+              "precision": 0.18161697035242608,
+              "recall": 0.42616542604067037,
+              "f1-score": 0.25469271241083485,
+              "support": 24047.0
+            }
+          }
+        },
+        "Always FLAT": {
+          "n": 24047,
+          "accuracy": 0.15989520522310474,
+          "balanced_accuracy": 0.3333333333333333,
+          "macro_f1": 0.09190209857067738,
+          "log_loss": 30.280446033473805,
+          "confusion_matrix": [
+            [
+              0,
+              10248,
+              0
+            ],
+            [
+              0,
+              3845,
+              0
+            ],
+            [
+              0,
+              9954,
+              0
+            ]
+          ],
+          "confusion_matrix_label_order": [
+            "DOWN",
+            "FLAT",
+            "UP"
+          ],
+          "per_class": {
+            "DOWN": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 10248.0
+            },
+            "FLAT": {
+              "precision": 0.15989520522310474,
+              "recall": 1.0,
+              "f1-score": 0.27570629571203215,
+              "support": 3845.0
+            },
+            "UP": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 9954.0
+            },
+            "accuracy": 0.15989520522310474,
+            "macro avg": {
+              "precision": 0.053298401741034916,
+              "recall": 0.3333333333333333,
+              "f1-score": 0.09190209857067738,
+              "support": 24047.0
+            },
+            "weighted avg": {
+              "precision": 0.025566476653338787,
+              "recall": 0.15989520522310474,
+              "f1-score": 0.044084114734177386,
+              "support": 24047.0
+            }
+          }
+        },
+        "Logistic": {
+          "n": 24047,
+          "accuracy": 0.610512745872666,
+          "balanced_accuracy": 0.4845669862789597,
+          "macro_f1": 0.4423847141798916,
+          "log_loss": 0.8975887602587435,
+          "confusion_matrix": [
+            [
+              7350,
+              0,
+              2898
+            ],
+            [
+              1815,
+              0,
+              2030
+            ],
+            [
+              2623,
+              0,
+              7331
+            ]
+          ],
+          "confusion_matrix_label_order": [
+            "DOWN",
+            "FLAT",
+            "UP"
+          ],
+          "per_class": {
+            "DOWN": {
+              "precision": 0.6235154394299287,
+              "recall": 0.7172131147540983,
+              "f1-score": 0.6670902160101652,
+              "support": 10248.0
+            },
+            "FLAT": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 3845.0
+            },
+            "UP": {
+              "precision": 0.5980096255812056,
+              "recall": 0.7364878440827808,
+              "f1-score": 0.6600639265295097,
+              "support": 9954.0
+            },
+            "accuracy": 0.610512745872666,
+            "macro avg": {
+              "precision": 0.40717502167037817,
+              "recall": 0.4845669862789597,
+              "f1-score": 0.4423847141798916,
+              "support": 24047.0
+            },
+            "weighted avg": {
+              "precision": 0.5132604497988619,
+              "recall": 0.610512745872666,
+              "f1-score": 0.557517231186714,
+              "support": 24047.0
+            }
+          }
+        },
+        "HistGradientBoost": {
+          "n": 24047,
+          "accuracy": 0.6104711606437393,
+          "balanced_accuracy": 0.4845306167935344,
+          "macro_f1": 0.4423742807136919,
+          "log_loss": 0.898420191549212,
+          "confusion_matrix": [
+            [
+              7353,
+              2,
+              2893
+            ],
+            [
+              1813,
+              0,
+              2032
+            ],
+            [
+              2627,
+              0,
+              7327
+            ]
+          ],
+          "confusion_matrix_label_order": [
+            "DOWN",
+            "FLAT",
+            "UP"
+          ],
+          "per_class": {
+            "DOWN": {
+              "precision": 0.6235054693462223,
+              "recall": 0.7175058548009368,
+              "f1-score": 0.6672111065741119,
+              "support": 10248.0
+            },
+            "FLAT": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 3845.0
+            },
+            "UP": {
+              "precision": 0.5980248122755468,
+              "recall": 0.7360859955796665,
+              "f1-score": 0.6599117355669639,
+              "support": 9954.0
+            },
+            "accuracy": 0.6104711606437393,
+            "macro avg": {
+              "precision": 0.40717676054058966,
+              "recall": 0.4845306167935344,
+              "f1-score": 0.4423742807136919,
+              "support": 24047.0
+            },
+            "weighted avg": {
+              "precision": 0.5132624872645601,
+              "recall": 0.6104711606437393,
+              "f1-score": 0.557505752734439,
+              "support": 24047.0
+            }
+          }
+        }
+      },
+      "test_model_comparison": {
+        "Most frequent": {
+          "n": 23898,
+          "accuracy": 0.41497196418110305,
+          "balanced_accuracy": 0.3333333333333333,
+          "macro_f1": 0.19551481098131993,
+          "log_loss": 21.086547745972332,
+          "confusion_matrix": [
+            [
+              9917,
+              0,
+              0
+            ],
+            [
+              3971,
+              0,
+              0
+            ],
+            [
+              10010,
+              0,
+              0
+            ]
+          ],
+          "confusion_matrix_label_order": [
+            "DOWN",
+            "FLAT",
+            "UP"
+          ],
+          "per_class": {
+            "DOWN": {
+              "precision": 0.41497196418110305,
+              "recall": 1.0,
+              "f1-score": 0.5865444329439597,
+              "support": 9917.0
+            },
+            "FLAT": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 3971.0
+            },
+            "UP": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 10010.0
+            },
+            "accuracy": 0.41497196418110305,
+            "macro avg": {
+              "precision": 0.1383239880603677,
+              "recall": 0.3333333333333333,
+              "f1-score": 0.19551481098131993,
+              "support": 23898.0
+            },
+            "weighted avg": {
+              "precision": 0.17220173105632267,
+              "recall": 0.41497196418110305,
+              "f1-score": 0.24339949541824624,
+              "support": 23898.0
+            }
+          }
+        },
+        "Always FLAT": {
+          "n": 23898,
+          "accuracy": 0.16616453259687003,
+          "balanced_accuracy": 0.3333333333333333,
+          "macro_f1": 0.09499204612054014,
+          "log_loss": 30.054476570630904,
+          "confusion_matrix": [
+            [
+              0,
+              9917,
+              0
+            ],
+            [
+              0,
+              3971,
+              0
+            ],
+            [
+              0,
+              10010,
+              0
+            ]
+          ],
+          "confusion_matrix_label_order": [
+            "DOWN",
+            "FLAT",
+            "UP"
+          ],
+          "per_class": {
+            "DOWN": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 9917.0
+            },
+            "FLAT": {
+              "precision": 0.16616453259687003,
+              "recall": 1.0,
+              "f1-score": 0.28497613836162045,
+              "support": 3971.0
+            },
+            "UP": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 10010.0
+            },
+            "accuracy": 0.16616453259687003,
+            "macro avg": {
+              "precision": 0.05538817753229001,
+              "recall": 0.3333333333333333,
+              "f1-score": 0.09499204612054014,
+              "support": 23898.0
+            },
+            "weighted avg": {
+              "precision": 0.02761065189313628,
+              "recall": 0.16616453259687003,
+              "f1-score": 0.04735292683211963,
+              "support": 23898.0
+            }
+          }
+        },
+        "Logistic": {
+          "n": 23898,
+          "accuracy": 0.6052807766340279,
+          "balanced_accuracy": 0.48387501712095843,
+          "macro_f1": 0.4400368583590442,
+          "log_loss": 0.9094407430844571,
+          "confusion_matrix": [
+            [
+              7013,
+              0,
+              2904
+            ],
+            [
+              1848,
+              0,
+              2123
+            ],
+            [
+              2558,
+              0,
+              7452
+            ]
+          ],
+          "confusion_matrix_label_order": [
+            "DOWN",
+            "FLAT",
+            "UP"
+          ],
+          "per_class": {
+            "DOWN": {
+              "precision": 0.6141518521761976,
+              "recall": 0.7071695069073308,
+              "f1-score": 0.6573865766779152,
+              "support": 9917.0
+            },
+            "FLAT": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 3971.0
+            },
+            "UP": {
+              "precision": 0.5971632342335123,
+              "recall": 0.7444555444555444,
+              "f1-score": 0.6627239983992174,
+              "support": 10010.0
+            },
+            "accuracy": 0.6052807766340279,
+            "macro avg": {
+              "precision": 0.4037716954699033,
+              "recall": 0.48387501712095843,
+              "f1-score": 0.4400368583590442,
+              "support": 23898.0
+            },
+            "weighted avg": {
+              "precision": 0.504985684689464,
+              "recall": 0.6052807766340279,
+              "f1-score": 0.550387894589131,
+              "support": 23898.0
+            }
+          }
+        },
+        "HistGradientBoost": {
+          "n": 23898,
+          "accuracy": 0.6042765084944347,
+          "balanced_accuracy": 0.4830695706767099,
+          "macro_f1": 0.43935075239209276,
+          "log_loss": 0.9098610423035083,
+          "confusion_matrix": [
+            [
+              6993,
+              2,
+              2922
+            ],
+            [
+              1848,
+              0,
+              2123
+            ],
+            [
+              2559,
+              3,
+              7448
+            ]
+          ],
+          "confusion_matrix_label_order": [
+            "DOWN",
+            "FLAT",
+            "UP"
+          ],
+          "per_class": {
+            "DOWN": {
+              "precision": 0.613421052631579,
+              "recall": 0.7051527679741857,
+              "f1-score": 0.6560960735563166,
+              "support": 9917.0
+            },
+            "FLAT": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 3971.0
+            },
+            "UP": {
+              "precision": 0.5961738573601216,
+              "recall": 0.7440559440559441,
+              "f1-score": 0.6619561836199618,
+              "support": 10010.0
+            },
+            "accuracy": 0.6042765084944347,
+            "macro avg": {
+              "precision": 0.4031983033305669,
+              "recall": 0.4830695706767099,
+              "f1-score": 0.43935075239209276,
+              "support": 23898.0
+            },
+            "weighted avg": {
+              "precision": 0.5042680095038157,
+              "recall": 0.6042765084944347,
+              "f1-score": 0.5495307623857146,
+              "support": 23898.0
+            }
+          }
+        }
+      },
+      "test_balanced_accuracy": 0.48387501712095843,
+      "test_macro_f1": 0.4400368583590442,
+      "selected_threshold_on_validation": 0.6,
+      "selected_policy": "Research event signals only",
+      "validation_signal_trials": {
+        "no_trade": {
+          "signals": 0,
+          "eligible": true,
+          "mean_daily_proxy_per_observed_event": 0.0
+        },
+        "0.40": {
+          "signals": 23976,
+          "eligible": true,
+          "mean_daily_proxy_per_observed_event": 3.2813966423751354e-05
+        },
+        "0.45": {
+          "signals": 21333,
+          "eligible": true,
+          "mean_daily_proxy_per_observed_event": 5.548073165968983e-05
+        },
+        "0.50": {
+          "signals": 18681,
+          "eligible": true,
+          "mean_daily_proxy_per_observed_event": 7.033717777607419e-05
+        },
+        "0.55": {
+          "signals": 15883,
+          "eligible": true,
+          "mean_daily_proxy_per_observed_event": 7.920789592197683e-05
+        },
+        "0.60": {
+          "signals": 12882,
+          "eligible": true,
+          "mean_daily_proxy_per_observed_event": 8.14579931354289e-05
+        },
+        "0.65": {
+          "signals": 9598,
+          "eligible": true,
+          "mean_daily_proxy_per_observed_event": 7.252202198605877e-05
+        },
+        "0.70": {
+          "signals": 6082,
+          "eligible": true,
+          "mean_daily_proxy_per_observed_event": 5.6988516356249544e-05
+        },
+        "0.75": {
+          "signals": 2832,
+          "eligible": true,
+          "mean_daily_proxy_per_observed_event": 2.9875163823313958e-05
+        },
+        "0.80": {
+          "signals": 986,
+          "eligible": true,
+          "mean_daily_proxy_per_observed_event": 1.2395248333820935e-05
+        },
+        "0.85": {
+          "signals": 238,
+          "eligible": true,
+          "mean_daily_proxy_per_observed_event": 1.932475347248478e-06
+        },
+        "0.90": {
+          "signals": 14,
+          "eligible": false,
+          "mean_daily_proxy_per_observed_event": -1.3888904952702907e-07
+        }
+      },
+      "test_signal_stats": {
+        "signals": 12130,
+        "observed_events": 23898,
+        "signal_fraction": 0.5075738555527659,
+        "mean_net_return_per_signal": 0.00015005660901601378,
+        "net_positive_fraction": 0.6120362737015663,
+        "mean_daily_proxy_per_observed_event": 7.613706032657976e-05,
+        "trading_day_clusters": 4,
+        "day_mean_approximate_95pct_interval": [
+          7.033444344682263e-05,
+          8.193967720633688e-05
+        ],
+        "uncertainty_note": "Student t interval across daily mean proxies; only four test days, not proof of stable performance; no event independence assumed.",
+        "fee_bps_per_round_trip": 1.0,
+        "interpretation": "Unexecuted non-compoundable event-return proxy, not portfolio P&L or annualized return"
+      },
+      "test_fee_sensitivity": {
+        "0.0": {
+          "signals": 12130,
+          "observed_events": 23898,
+          "signal_fraction": 0.5075738555527659,
+          "mean_net_return_per_signal": 0.0002500566090160138,
+          "net_positive_fraction": 0.685325638911789,
+          "mean_daily_proxy_per_observed_event": 0.00012689595275798248,
+          "trading_day_clusters": 4,
+          "day_mean_approximate_95pct_interval": [
+            0.00011984675266465661,
+            0.00013394515285130836
+          ],
+          "uncertainty_note": "Student t interval across daily mean proxies; only four test days, not proof of stable performance; no event independence assumed.",
+          "fee_bps_per_round_trip": 0.0,
+          "interpretation": "Unexecuted non-compoundable event-return proxy, not portfolio P&L or annualized return"
+        },
+        "1.0": {
+          "signals": 12130,
+          "observed_events": 23898,
+          "signal_fraction": 0.5075738555527659,
+          "mean_net_return_per_signal": 0.00015005660901601378,
+          "net_positive_fraction": 0.6120362737015663,
+          "mean_daily_proxy_per_observed_event": 7.613706032657976e-05,
+          "trading_day_clusters": 4,
+          "day_mean_approximate_95pct_interval": [
+            7.033444344682263e-05,
+            8.193967720633688e-05
+          ],
+          "uncertainty_note": "Student t interval across daily mean proxies; only four test days, not proof of stable performance; no event independence assumed.",
+          "fee_bps_per_round_trip": 1.0,
+          "interpretation": "Unexecuted non-compoundable event-return proxy, not portfolio P&L or annualized return"
+        },
+        "2.0": {
+          "signals": 12130,
+          "observed_events": 23898,
+          "signal_fraction": 0.5075738555527659,
+          "mean_net_return_per_signal": 5.0056609016013763e-05,
+          "net_positive_fraction": 0.5397361912613355,
+          "mean_daily_proxy_per_observed_event": 2.5378167895177053e-05,
+          "trading_day_clusters": 4,
+          "day_mean_approximate_95pct_interval": [
+            2.0672166490252226e-05,
+            3.008416930010188e-05
+          ],
+          "uncertainty_note": "Student t interval across daily mean proxies; only four test days, not proof of stable performance; no event independence assumed.",
+          "fee_bps_per_round_trip": 2.0,
+          "interpretation": "Unexecuted non-compoundable event-return proxy, not portfolio P&L or annualized return"
+        },
+        "5.0": {
+          "signals": 12130,
+          "observed_events": 23898,
+          "signal_fraction": 0.5075738555527659,
+          "mean_net_return_per_signal": -0.00024994339098398626,
+          "net_positive_fraction": 0.31096455070074197,
+          "mean_daily_proxy_per_observed_event": -0.0001268985093990311,
+          "trading_day_clusters": 4,
+          "day_mean_approximate_95pct_interval": [
+            -0.00013071379237246606,
+            -0.00012308322642559617
+          ],
+          "uncertainty_note": "Student t interval across daily mean proxies; only four test days, not proof of stable performance; no event independence assumed.",
+          "fee_bps_per_round_trip": 5.0,
+          "interpretation": "Unexecuted non-compoundable event-return proxy, not portfolio P&L or annualized return"
+        }
+      },
+      "data_checks": {
+        "minute_precision_only": true,
+        "repeated_stock_minute_rows": 95915,
+        "provided_mid_max_abs_deviation": 4.547473508864641e-13,
+        "provided_return_max_abs_reconciliation_error": 3.593843521205119e-07,
+        "level_order_violations": 0
+      },
+      "predictors": [
+        "Stock",
+        "Event_Type",
+        "Trade_Side",
+        "OBI_Level1_Recomputed",
+        "OBI_3Level_Recomputed",
+        "Relative_Spread_Recomputed",
+        "Log_Total_Depth",
+        "Microprice_Deviation_Relative",
+        "Last_Deviation_Relative",
+        "Short_Term_Volatility",
+        "Order_Arrival_Rate",
+        "Cancellation_Rate",
+        "Log_Trade_Volume"
+      ],
+      "splits": {
+        "train": {
+          "rows": 72055,
+          "first_day": "2026-01-05",
+          "last_day": "2026-01-20",
+          "days": 12
+        },
+        "validation": {
+          "rows": 24047,
+          "first_day": "2026-01-21",
+          "last_day": "2026-01-26",
+          "days": 4
+        },
+        "test": {
+          "rows": 23898,
+          "first_day": "2026-01-27",
+          "last_day": "2026-01-30",
+          "days": 4
+        }
+      },
+      "live_trading_allowed": false,
+      "recommendation": "No live HFT allocation: minute timestamps and absent fills cannot establish 100 ms executable returns.",
+      "assumptions": [
+        "All candidate classifiers receive the identical explicit predictor matrix; bid/ask features are recomputed from current quotes.",
+        "Future_Return_100ms, Future_Price_100ms, targets and identifiers are excluded from predictors.",
+        "Training, validation and test are separate complete trading days; no event-order assertion within a recorded minute.",
+        "Model selected by validation macro F1; signal rule selected on validation equal-day mean proxy per observed event, against no-trade.",
+        "Full current relative spread approximates a round trip and 1 bp total fee is assumed; no queue, market impact, latency or fill simulation.",
+        "Only four test days; day-level uncertainty is descriptive. Previously inspected source holdouts are retrospectively re-evaluated, not a new blind test.",
+        "Score thresholds are operating policies; classifier scores have not been demonstrated to be calibrated probabilities."
+      ]
+    },
+    "10": {
+      "title": "Derivatives pricing and delta hedge",
+      "rows": 10000,
+      "validation": {
+        "BS only": {
+          "mae": 6.0726552154530555,
+          "rmse": 10.483769717244485
+        },
+        "Ridge residual": {
+          "mae": 6.079216757929705,
+          "rmse": 10.487224968593733
+        },
+        "RF residual": {
+          "mae": 6.16792961457007,
+          "rmse": 10.570268233671898
+        }
+      },
+      "selected_model": "BS only",
+      "test": {
+        "mae": 5.809726232159745,
+        "rmse": 9.552675981966468,
+        "n": 2000,
+        "bs_mae": 5.809726232159745,
+        "bs_rmse": 9.552675981966468
+      },
+      "test_model_comparison": {
+        "BS only": {
+          "mae": 5.809726232159745,
+          "rmse": 9.552675981966468
+        },
+        "Ridge residual": {
+          "mae": 5.835844767148568,
+          "rmse": 9.56108452387273
+        },
+        "RF residual": {
+          "mae": 6.010370942378978,
+          "rmse": 9.899537290748135
+        }
+      },
+      "hedge_example": {
+        "Option_ID": 7001075,
+        "type": "Put",
+        "delta_per_unit": -0.2738094947549571,
+        "underlying_trade_to_delta_neutralize_100_long_options": 27.380949475495708,
+        "gamma_per_unit": 0.0006256329795555735,
+        "vega_per_unit": 1103.351988930932,
+        "vega_per_1pct_per_option_unit": 11.033519889309321,
+        "theta_per_calendar_day_per_option_unit": -0.00989752163529393,
+        "rho_per_1pct_per_option_unit": -12.829723659186836,
+        "contract_multiplier_assumed": 1,
+        "sign_convention": "Positive underlying trade means buy; negative means sell/short."
+      },
+      "provided_bs_recomputed_mae": 0.024537167058655263,
+      "market_quotes_outside_bs_bounds": 359,
+      "market_quotes_outside_bs_bounds_test": 70,
+      "pricing_configuration": {
+        "selected_method": "BS only",
+        "quote_observation_date_present": false,
+        "lower_bound_formula": "Call max(S-K exp(-rT),0); Put max(K exp(-rT)-S,0)",
+        "upper_bound_formula": "Call S; Put K exp(-rT)",
+        "price_scope": "European no-dividend options, no model bid-ask spread",
+        "greek_units": {
+          "Delta": "underlying units per option unit",
+          "Gamma": "delta change per one price-unit increase",
+          "Vega": "price change per absolute 1.0 volatility change",
+          "Vega_Per_1pct": "price change per 0.01 volatility change",
+          "Theta_Per_Day": "calendar-time decay per day, 365-day convention",
+          "Rho_Per_1pct": "price change per 0.01 interest-rate change"
+        }
+      },
+      "splits": {
+        "train": 6000,
+        "validation": 2000,
+        "test": 2000
+      },
+      "artifact": "models/m10_option_pricer.joblib",
+      "decision": "Use the validation-selected pricing benchmark for coursework; no tradable arbitrage claim from quote deviations.",
+      "assumptions": [
+        "European exercise and zero dividends; rates/volatility in decimals; maturity in years; one underlying unit per option.",
+        "No quote observation date is supplied. Expiry is not a valid replacement for quote time; the split is cross-sectional.",
+        "Negative maturity/volatility and nonpositive spot/strike are errors. Expiry and zero-volatility limits are handled explicitly.",
+        "Residual predictions are projected to pointwise no-arbitrage bounds; this is not a complete arbitrage-free volatility surface.",
+        "Supplied market quotes outside those bounds are retained and flagged, not silently deleted; bounds assume the chosen contract specification.",
+        "Selection uses validation MAE; all test-model errors are diagnostic and do not alter the selected method.",
+        "Greeks shown are analytical Black-Scholes Greeks, not sensitivities of the fitted residual model. Dynamic hedging costs and volatility-surface risk are unmodeled.",
+        "Full-book outputs carry split/provenance tags; only the separate test rows provide held-out errors. These previously inspected records are a retrospective re-evaluation."
+      ]
+    },
+    "11": {
+      "title": "Integrated conditional capital allocation",
+      "allocation": [
+        {
+          "bucket": "Corporate lending",
+          "inr_crore": 220,
+          "status": "Conditional credit pilot",
+          "reason": "Manual underwriting, validated PD horizon, recovery data and legal/fairness review before any release"
+        },
+        {
+          "bucket": "Retail lending",
+          "inr_crore": 160,
+          "status": "Conditional credit pilot",
+          "reason": "Validate rates, affordability, collateral realization and loss outcomes"
+        },
+        {
+          "bucket": "Digital banking / fraud",
+          "inr_crore": 150,
+          "status": "Investigation pilot only",
+          "reason": "Validate investigator capacity, false positives and realized savings; no automatic blocking"
+        },
+        {
+          "bucket": "Wealth / retention",
+          "inr_crore": 60,
+          "status": "Experiment only",
+          "reason": "Randomized outreach and incremental value measurement; churn ranking alone does not justify spending"
+        },
+        {
+          "bucket": "Equity investments",
+          "inr_crore": 90,
+          "status": "Hold risk deployment",
+          "reason": "Reconcile invalid OHLC and incoherent macro data; paper comparisons only until auditable prices exist"
+        },
+        {
+          "bucket": "Liquidity reserve",
+          "inr_crore": 270,
+          "status": "Treasury reserve envelope",
+          "reason": "Size operational funding using verified currency units and cash-flow horizons; this is not an LCR calculation"
+        },
+        {
+          "bucket": "Derivatives hedging",
+          "inr_crore": 50,
+          "status": "Conditional hedging envelope",
+          "reason": "Require real positions, contract multipliers, quotes and Greek limits before sizing hedges"
+        },
+        {
+          "bucket": "HFT live trading",
+          "inr_crore": 0,
+          "status": "No live deployment",
+          "reason": "Minute timestamps cannot validate 100 ms executions, fills or queues"
+        }
+      ],
+      "total_crore": 1000,
+      "automatic_risk_release_crore": 0,
+      "explicit_equity_hold_crore": 90,
+      "decision_rule": "Retain original illustrative Board budget envelope; revise release decisions using the reviewed evidence. No unique optimal allocation is identifiable from these files.",
+      "interim_cash_rule": "Unreleased amounts remain cash/liquid reserves within the same INR 1000 crore; do not add them to the total again.",
+      "evidence_links": {
+        "1": "outputs/results.json/modules/1",
+        "10": "outputs/results.json/modules/10",
+        "2": "outputs/results.json/modules/2",
+        "3": "outputs/results.json/modules/3",
+        "4": "outputs/results.json/modules/4",
+        "5": "outputs/results.json/modules/5",
+        "6": "outputs/results.json/modules/6",
+        "7": "outputs/results.json/modules/7",
+        "9": "outputs/results.json/modules/9"
+      },
+      "gates": [
+        "Manual underwriting, validated PD horizon, recovery data and legal/fairness review before any release",
+        "Validate rates, affordability, collateral realization and loss outcomes",
+        "Validate investigator capacity, false positives and realized savings; no automatic blocking",
+        "Randomized outreach and incremental value measurement; churn ranking alone does not justify spending",
+        "Reconcile invalid OHLC and incoherent macro data; paper comparisons only until auditable prices exist",
+        "Size operational funding using verified currency units and cash-flow horizons; this is not an LCR calculation",
+        "Require real positions, contract multipliers, quotes and Greek limits before sizing hedges",
+        "Minute timestamps cannot validate 100 ms executions, fills or queues"
+      ],
+      "assumptions": [
+        "Budget amounts are managerial scenarios, not fitted outputs or regulatory capital.",
+        "Source dataset monetary scales and loan default horizon are not documented.",
+        "No pilot size or return forecast is inferred mechanically from AUC.",
+        "No capital is automatically released by this code."
+      ]
+    }
+  },
+  "data_quality": {
+    "strategic_initiatives": {
+      "rows": 180,
+      "columns": 14,
+      "missing_cells": 0,
+      "duplicate_rows": 0,
+      "infinite_numeric_cells": 0
+    },
+    "nova_loans": {
+      "rows": 5000,
+      "columns": 14,
+      "missing_cells": 0,
+      "duplicate_rows": 0,
+      "infinite_numeric_cells": 0
+    },
+    "nova_transactions": {
+      "rows": 30000,
+      "columns": 12,
+      "missing_cells": 0,
+      "duplicate_rows": 0,
+      "infinite_numeric_cells": 0
+    },
+    "nova_customers": {
+      "rows": 5000,
+      "columns": 13,
+      "missing_cells": 0,
+      "duplicate_rows": 0,
+      "infinite_numeric_cells": 0
+    },
+    "nova_market_data": {
+      "rows": 21855,
+      "columns": 15,
+      "missing_cells": 0,
+      "duplicate_rows": 0,
+      "infinite_numeric_cells": 0,
+      "financial_checks": {
+        "ohlc_inconsistent_rows": 11419,
+        "ohlc_inconsistent_fraction": 0.5224891329215282,
+        "duplicated_ticker_dates": 0,
+        "macro_cross_section_consistency": {
+          "Market_Return": {
+            "dates_with_multiple_values": 1457,
+            "median_distinct_values_per_date": 15.0
+          },
+          "GDP_Growth": {
+            "dates_with_multiple_values": 1457,
+            "median_distinct_values_per_date": 15.0
+          },
+          "Interest_Rate": {
+            "dates_with_multiple_values": 1457,
+            "median_distinct_values_per_date": 15.0
+          },
+          "VIX": {
+            "dates_with_multiple_values": 1457,
+            "median_distinct_values_per_date": 15.0
+          }
+        },
+        "treatment": "Use Close and Volume only with derived close-based signals; exclude OHLC and incoherent shared-macro fields; do not repair invented prices",
+        "first_20_sessions_excluded_from_model": 20
+      }
+    },
+    "nova_liquidity": {
+      "rows": 1216,
+      "columns": 13,
+      "missing_cells": 0,
+      "duplicate_rows": 0,
+      "infinite_numeric_cells": 0,
+      "gap_reconciliation_max_absolute_error": 0.010000000000445652
+    },
+    "nova_hft_orderbook": {
+      "rows": 120000,
+      "columns": 33,
+      "missing_cells": 0,
+      "duplicate_rows": 0,
+      "infinite_numeric_cells": 0,
+      "minute_precision_only": true,
+      "repeated_stock_minute_rows": 95915,
+      "provided_mid_max_abs_deviation": 4.547473508864641e-13,
+      "provided_return_max_abs_reconciliation_error": 3.593843521205119e-07,
+      "level_order_violations": 0
+    },
+    "nova_options": {
+      "rows": 10000,
+      "columns": 11,
+      "missing_cells": 0,
+      "duplicate_rows": 0,
+      "infinite_numeric_cells": 0,
+      "duplicate_contract_keys": 0,
+      "market_quotes_outside_no_dividend_bs_bounds": 359
+    }
+  }
+}

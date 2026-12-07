@@ -1,0 +1,10 @@
+Scenario,Equivalent_5981_event_batches_per_year,Annual_gross_benefit_lakh,Upfront_cost_lakh,Annual_recurring_cost_lakh,Discount_rate,Years,NPV_lakh
+New investigation programme versus no alerts,0.5,1.385,3.0,0.5,0.12,3,-0.8743793276239069
+Upgrade from original RF to XGBoost,0.5,0.06750000000000012,0.25,0.05,0.12,3,-0.20796795280612218
+"New investigation programme, adverse costs",0.5,0.0775,3.0,0.5,0.12,3,-4.014773710823615
+New investigation programme versus no alerts,1.0,2.77,3.0,0.5,0.12,3,2.4521569788629725
+Upgrade from original RF to XGBoost,1.0,0.13500000000000023,0.25,0.05,0.12,3,-0.04584434220116568
+"New investigation programme, adverse costs",1.0,0.155,3.0,0.5,0.12,3,-3.828631787536443
+New investigation programme versus no alerts,2.0,5.54,3.0,0.5,0.12,3,9.105229591836732
+Upgrade from original RF to XGBoost,2.0,0.27000000000000046,0.25,0.05,0.12,3,0.2784028790087474
+"New investigation programme, adverse costs",2.0,0.31,3.0,0.5,0.12,3,-3.456347940962099

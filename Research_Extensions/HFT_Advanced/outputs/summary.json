@@ -1,0 +1,78 @@
+{
+  "rows": 120000,
+  "trading_days": 20,
+  "stocks": 10,
+  "repeated_stock_minute_rows": 95915,
+  "minute_precision_only": true,
+  "future_return_reconciliation_max_abs": 3.593843521205119e-07,
+  "features": [
+    "Stock",
+    "Event_Type",
+    "Trade_Side",
+    "OBI_L1",
+    "Log_Depth_L1",
+    "Level_Spread_L1_bps",
+    "OBI_L2",
+    "Log_Depth_L2",
+    "Level_Spread_L2_bps",
+    "OBI_L3",
+    "Log_Depth_L3",
+    "Level_Spread_L3_bps",
+    "OBI_3Level",
+    "Log_Total_Depth",
+    "Microprice_Deviation_bps",
+    "Last_Deviation_bps",
+    "Volatility_bps",
+    "Arrival_Rate",
+    "Cancellation_Rate",
+    "Cancellation_to_Arrival",
+    "Log_Trade_Volume",
+    "Trade_to_Depth",
+    "Top_Depth_Share",
+    "Depth_Weighted_Imbalance",
+    "Imbalance_times_Volatility",
+    "Spread_to_Volatility"
+  ],
+  "n_numeric_features": 23,
+  "selected_classifier_by_validation_macro_f1": "WeightedLogistic_raw",
+  "selected_policy": {
+    "policy": "XGBoostReg|edge=1.0|none|conf=0.0",
+    "model": "XGBoostReg",
+    "edge_bps": 1.0,
+    "cap": "none",
+    "confidence_min": 0.0,
+    "spread_cap_bps": null,
+    "vol_cap_bps": null
+  },
+  "validation_moderate_bps_per_event": 0.34403813394600896,
+  "class_means_train_bps": {
+    "DOWN": -5.533218612466992,
+    "FLAT": 0.006922742441096169,
+    "UP": 5.370318114991854
+  },
+  "cost_scenarios": {
+    "base": {
+      "spread_multiplier": 1.0,
+      "round_trip_fee_bps": 1.0,
+      "slippage_bps": 0.0
+    },
+    "moderate": {
+      "spread_multiplier": 1.25,
+      "round_trip_fee_bps": 1.5,
+      "slippage_bps": 0.5
+    },
+    "adverse": {
+      "spread_multiplier": 1.5,
+      "round_trip_fee_bps": 2.0,
+      "slippage_bps": 1.0
+    },
+    "severe": {
+      "spread_multiplier": 2.0,
+      "round_trip_fee_bps": 3.0,
+      "slippage_bps": 2.0
+    }
+  },
+  "signal_policy_note": "Unexecuted research proxy; no executable fills, sequencing, nonoverlap or portfolio P&L. Same test days examined earlier.",
+  "hft_envelope_INR_crore": 10,
+  "live_risk_release_now_INR_crore": 0
+}

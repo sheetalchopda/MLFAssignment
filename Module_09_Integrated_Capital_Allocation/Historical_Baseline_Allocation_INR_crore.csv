@@ -1,0 +1,9 @@
+Capital_bucket,INR_crore,Release_Status,Rationale
+Corporate lending,220,Conditional credit pilot,"Manual underwriting, validated PD horizon, recovery data and legal/fairness review before any release"
+Retail lending,160,Conditional credit pilot,"Validate rates, affordability, collateral realization and loss outcomes"
+Digital banking / fraud,150,Investigation pilot only,"Validate investigator capacity, false positives and realized savings; no automatic blocking"
+Wealth / retention,60,Experiment only,Randomized outreach and incremental value measurement; churn ranking alone does not justify spending
+Equity investments,90,Hold risk deployment,Reconcile invalid OHLC and incoherent macro data; paper comparisons only until auditable prices exist
+Liquidity reserve,270,Treasury reserve envelope,Size operational funding using verified currency units and cash-flow horizons; this is not an LCR calculation
+Derivatives hedging,50,Conditional hedging envelope,"Require real positions, contract multipliers, quotes and Greek limits before sizing hedges"
+HFT live trading,0,No live deployment,"Minute timestamps cannot validate 100 ms executions, fills or queues"

@@ -1,0 +1,1 @@
+Supplementary liquidity analysis from original assignment Module 7; this is not one of the nine numbered submission modules. It supports the cash reserve recommendation. Run python src/run_analysis.py --modules 7 from the package root.

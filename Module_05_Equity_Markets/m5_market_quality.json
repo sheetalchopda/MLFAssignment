@@ -1,0 +1,25 @@
+{
+  "ohlc_inconsistent_rows": 11419,
+  "ohlc_inconsistent_fraction": 0.5224891329215282,
+  "duplicated_ticker_dates": 0,
+  "macro_cross_section_consistency": {
+    "Market_Return": {
+      "dates_with_multiple_values": 1457,
+      "median_distinct_values_per_date": 15.0
+    },
+    "GDP_Growth": {
+      "dates_with_multiple_values": 1457,
+      "median_distinct_values_per_date": 15.0
+    },
+    "Interest_Rate": {
+      "dates_with_multiple_values": 1457,
+      "median_distinct_values_per_date": 15.0
+    },
+    "VIX": {
+      "dates_with_multiple_values": 1457,
+      "median_distinct_values_per_date": 15.0
+    }
+  },
+  "treatment": "Use Close and Volume only with derived close-based signals; exclude OHLC and incoherent shared-macro fields; do not repair invented prices",
+  "first_20_sessions_excluded_from_model": 20
+}

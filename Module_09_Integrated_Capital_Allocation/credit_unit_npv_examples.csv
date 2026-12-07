@@ -1,0 +1,3 @@
+Business,Scenario,EAD_lakh,PD,LGD,ECL_lakh,Annual_net_spread_before_loss_lakh,Upfront_cost_lakh,Discount_rate,Years,NPV_lakh,Source
+Credit,Controlled,100.0,0.15,0.4,6.0,8.0,1.0,0.12,1,0.7857142857142856,Hypothetical financial demonstration; not model-predicted loan income
+Credit,Adverse,100.0,0.2,0.5,10.0,8.0,1.0,0.12,1,-2.7857142857142856,Hypothetical financial demonstration; not model-predicted loan income

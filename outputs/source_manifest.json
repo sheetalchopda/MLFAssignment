@@ -1,0 +1,52 @@
+[
+  {
+    "file": "NovaFin Group Capstone Project.docx",
+    "bytes": 31222,
+    "sha256": "3a212b70804e45cf00a0ef5af537f4f26fc4ea49abeda178bada6019c5098c72"
+  },
+  {
+    "file": "NovaFin_Group_Capstone_Project_CORRECTED.docx",
+    "bytes": 27811,
+    "sha256": "842fec2b1e47cb1559da24cd163fc10cacc02fd26cd3676edf80116ee53683ca"
+  },
+  {
+    "file": "nova_customers.csv",
+    "bytes": 381643,
+    "sha256": "39448cbcc1671ea5fde388c061acc795edf6c05a6a836c2b43c4db523c0ce649"
+  },
+  {
+    "file": "nova_hft_orderbook.zip",
+    "bytes": 12283366,
+    "sha256": "b6d8a4d4a22b23d3026fb8330de8e7232416f6b17835aa8db09d26a839a63e1c"
+  },
+  {
+    "file": "nova_liquidity.csv",
+    "bytes": 123455,
+    "sha256": "48f9b8653cd35488f8751ed8db4448a1e114fc3fc99c3d072756c350c59cec50"
+  },
+  {
+    "file": "nova_loans.csv",
+    "bytes": 433155,
+    "sha256": "72fad9c125961e34d00f58e605455573d0fda2c2751ca4c4a11e358f52f6f4f4"
+  },
+  {
+    "file": "nova_market_data.csv",
+    "bytes": 5382131,
+    "sha256": "7e77417084d6aae3126f335d169f6534d51fa76a966ab84bf5a7c733c227a0d2"
+  },
+  {
+    "file": "nova_options.csv",
+    "bytes": 796261,
+    "sha256": "093c34c5dae636bca4e0482fdb5e2b43cb5fc9c342876b73da756a84a231a094"
+  },
+  {
+    "file": "nova_transactions.csv",
+    "bytes": 3006200,
+    "sha256": "bfdd3e6e1b308fdc01e7b029c7f32119bff95f36a6561129a99f7679265cf8d0"
+  },
+  {
+    "file": "strategic_initiatives.csv",
+    "bytes": 15021,
+    "sha256": "63ab51e71c35b4e6a50296798d75a8247c1c2118905c3a7b2786a78dacf57d93"
+  }
+]

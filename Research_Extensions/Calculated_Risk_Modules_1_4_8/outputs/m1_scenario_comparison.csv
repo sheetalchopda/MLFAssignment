@@ -1,0 +1,6 @@
+scenario,positive_expected_npv,positive_success_npv_at_p1,positive_expected_npv_low_medium_risk,median_expected_npv_source_units
+Original base,0,6,0,-76.73210517528163
+Original upside,7,29,5,-45.340974586230914
+Operating cost total over 3 years,10,45,8,-36.2729211187103
+5 years flat year-3 revenue,33,63,27,-35.29184337680654
+5 years and adverse revenues/costs,6,23,4,-77.98404161731875

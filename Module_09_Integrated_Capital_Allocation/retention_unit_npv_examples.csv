@@ -1,0 +1,4 @@
+Business,Scenario,Incremental_churn_reduction,Value_retained_fraction_of_CLV,Contact_cost_fraction_of_CLV,Discount_rate,Years,NPV_as_fraction_of_CLV,Source
+Retention,0.5pp incremental churn reduction,0.005,0.5,0.005,0.12,1,-0.002767857142857143,Hypothetical randomized uplift; no causal uplift known from NovaFin historical labels
+Retention,1.0pp incremental churn reduction,0.01,0.5,0.005,0.12,1,-0.0005357142857142861,Hypothetical randomized uplift; no causal uplift known from NovaFin historical labels
+Retention,1.5pp incremental churn reduction,0.015,0.5,0.005,0.12,1,0.00169642857142857,Hypothetical randomized uplift; no causal uplift known from NovaFin historical labels

@@ -1,0 +1,771 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NovaFin | Calculated-risk review</title><style>*{box-sizing:border-box}body{margin:0;background:#f4f7fa;color:#17243b;font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}header{background:#142b43;color:white;padding:40px 24px}header>div,main{max-width:1100px;margin:auto}header h1{margin:4px 0;font-size:clamp(28px,5vw,44px);line-height:1.12}header p{margin:12px 0 0;color:#d5e2ee}nav{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}nav a{background:white;border:1px solid #dce4eb;border-radius:8px;padding:8px 12px;color:#1e5576;text-decoration:none;font-weight:600}main{padding:0 20px 40px}section{background:white;border:1px solid #dfe7ef;border-radius:12px;margin:20px 0;padding:clamp(16px,3vw,30px)}h2{font-size:clamp(22px,3vw,28px);line-height:1.25;margin:5px 0 14px}h3{font-size:19px;margin:25px 0 10px}.eyebrow{font-size:12px;letter-spacing:1px;text-transform:uppercase;font-weight:750;color:#157a78}.callout{border-left:4px solid #157a78;background:#eef6f6;padding:14px 16px;margin:18px 0}p{margin:12px 0}.table-scroll{overflow-x:auto;margin:14px 0}table{width:100%;border-collapse:collapse;font-size:14px;min-width:560px}th,td{text-align:left;padding:10px;border-bottom:1px solid #e6ecf1;vertical-align:top}th{background:#e9f0f6;color:#213b53}td:not(:first-child){font-variant-numeric:tabular-nums}details{border-top:1px solid #dfe7ef;margin:16px 0 0;padding-top:14px}summary{cursor:pointer;font-weight:700;color:#1e5576}a{color:#1e5576}@media print{body{background:white}header{background:white;color:#17243b;padding:10px}header p{color:#374151}nav{display:none}section{border:none;padding:0;margin:18px 0}.table-scroll{overflow:visible}table{min-width:0;font-size:10px}td,th{padding:5px}h2,h3{break-after:avoid}}</style></head><body><header><div><span>NovaFin capstone · Research extension</span><h1>Calculated-risk review</h1><p>Modules 1–4, 8 and the provisional integrated capital plan</p></div></header><main><nav><a href="#overview">Principles</a><a href="#m1">01 Corporate Finance</a><a href="#m2">02 Credit</a><a href="#m3">03 Fraud</a><a href="#m4">04 Customer</a><a href="#m8">08 Derivatives</a><a href="#m9">09 Capital</a><a href="#reproduce">Reproduce</a></nav><section id="overview"><h2>Decision principles</h2><p>Seek positive risk-adjusted financial value, not zero risk. Separate model quality, proposed financial rules, simulated historical outcomes, and actual deployment authorization. Every model comparison reuses previously examined holdouts; no independent future test is claimed. The supplied data are synthetic and monetary scales are not established except the case fraud costs and Board budget.</p><div class="callout"><b>Current posture:</b> retain a conditional risk budget, commit capital only in stages, compare results to measurable economic controls, and stop or redesign when loss limits or data gates are breached.</div></section><section id="m1"><span class="eyebrow">Module 1 · Corporate Finance</span><h2>Separate viability from model discrimination</h2><p>180 initiatives; original reviewed cohort: 0 Fund, 7 Review, 173 Reject. Original success classifier is a training-prior baseline because the earlier alternatives lacked discrimination. New features: operating cost relative to initial investment and business growth minus interest rate; retain business unit, initial investment, operating cost, business growth, GDP growth, interest rate, competition and risk rating. Projected revenues and Expected_ROI are excluded from the classifier to avoid circularity.</p><p>New challengers: regularized logistic regression (C=0.1), shallow Random Forest (160 trees, depth 3, minimum leaf 10), and shallow histogram gradient boosting (80 iterations, 5 leaves, L2=5). Select validation AUC; do not choose using test performance.</p><div class="table-scroll"><table class="dataframe data">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Model</th>
+      <th>Split</th>
+      <th>AUC</th>
+      <th>AP</th>
+      <th>Brier</th>
+      <th>Rows</th>
+      <th>Successes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>TrainPrior</td>
+      <td>validation</td>
+      <td>0.5000</td>
+      <td>0.7778</td>
+      <td>0.1729</td>
+      <td>36</td>
+      <td>28</td>
+    </tr>
+    <tr>
+      <td>TrainPrior</td>
+      <td>test</td>
+      <td>0.5000</td>
+      <td>0.7500</td>
+      <td>0.1878</td>
+      <td>36</td>
+      <td>27</td>
+    </tr>
+    <tr>
+      <td>EngineeredLogistic</td>
+      <td>validation</td>
+      <td>0.4598</td>
+      <td>0.8154</td>
+      <td>0.1853</td>
+      <td>36</td>
+      <td>28</td>
+    </tr>
+    <tr>
+      <td>EngineeredLogistic</td>
+      <td>test</td>
+      <td>0.4897</td>
+      <td>0.7523</td>
+      <td>0.2005</td>
+      <td>36</td>
+      <td>27</td>
+    </tr>
+    <tr>
+      <td>ShallowForest</td>
+      <td>validation</td>
+      <td>0.3839</td>
+      <td>0.7824</td>
+      <td>0.1849</td>
+      <td>36</td>
+      <td>28</td>
+    </tr>
+    <tr>
+      <td>ShallowForest</td>
+      <td>test</td>
+      <td>0.5226</td>
+      <td>0.8176</td>
+      <td>0.1917</td>
+      <td>36</td>
+      <td>27</td>
+    </tr>
+    <tr>
+      <td>ShallowBoost</td>
+      <td>validation</td>
+      <td>0.4152</td>
+      <td>0.7425</td>
+      <td>0.2027</td>
+      <td>36</td>
+      <td>28</td>
+    </tr>
+    <tr>
+      <td>ShallowBoost</td>
+      <td>test</td>
+      <td>0.5432</td>
+      <td>0.8026</td>
+      <td>0.2061</td>
+      <td>36</td>
+      <td>27</td>
+    </tr>
+  </tbody>
+</table></div><h3>Investment economics sensitivity</h3><p>Expected NPV = p × NPV(success) + (1−p) × NPV(failure). Base discount=max(7%, interest rate+4 percentage points); failure salvage 35% at project end. Original upside: revenues +10%, costs −20%, discount −2 pp. Alternative operating cost spread over three years assumes source cost is total, not annual; five-year alternative repeats year-three revenue with annual operating cost and no terminal value. Adverse five-year case: revenue −10%, costs +20%, discount +2 pp.</p><div class="table-scroll"><table class="dataframe data">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Scenario</th>
+      <th>Positive expected NPV</th>
+      <th>Positive NPV if p=1</th>
+      <th>Positive, low/medium risk</th>
+      <th>Median NPV</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Original base</td>
+      <td>0</td>
+      <td>6</td>
+      <td>0</td>
+      <td>-76.7321</td>
+    </tr>
+    <tr>
+      <td>Original upside</td>
+      <td>7</td>
+      <td>29</td>
+      <td>5</td>
+      <td>-45.3410</td>
+    </tr>
+    <tr>
+      <td>Operating cost total over 3 years</td>
+      <td>10</td>
+      <td>45</td>
+      <td>8</td>
+      <td>-36.2729</td>
+    </tr>
+    <tr>
+      <td>5 years flat year-3 revenue</td>
+      <td>33</td>
+      <td>63</td>
+      <td>27</td>
+      <td>-35.2918</td>
+    </tr>
+    <tr>
+      <td>5 years and adverse revenues/costs</td>
+      <td>6</td>
+      <td>23</td>
+      <td>4</td>
+      <td>-77.9840</td>
+    </tr>
+  </tbody>
+</table></div><h3>Revised decision</h3><p>Five low/medium-risk initiatives (1031, 1062, 1074, 1075, 1154) deserve priority diligence; two other upside-positive initiatives require high-risk review. Four of the five priority candidates have positive expected NPV under the hypothetical five-year adverse scenario. Confirm revenue/cost definitions, useful life and cash-flow vintage. Approve no full investment on the current data; propose feasibility and milestone funding only after a verified business case. Do not conflate strategic project funding with the corporate lending envelope.</p><details><summary>Presentation question: Why not approve 33 initiatives now?</summary><p>The five-year result is conditional on an unverified economic life and recurring revenues. It supports investigation, not evidence that those cash flows will materialize. A staged gate gives opportunity without irreversible full funding.</p></details></section><section id="m2"><span class="eyebrow">Module 2 · Credit Risk</span><h2>Price and limit incremental credit exposure</h2><p>5,000 loans; undated stratified split. Retain calibrated logistic regression selected on validation Brier loss. New features are loan/income, existing debt/income, collateral/loan and total requested + existing loan/income; compare train-only sigmoid-calibrated regularized logistic (C=0.3) and histogram boosting (100 iterations, 9 leaves, L2=5). Exclude the customer ID, label and quoted interest rate from model inputs; rate timing is not established.</p><div class="table-scroll"><table class="dataframe data">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Model</th>
+      <th>Split</th>
+      <th>AUC</th>
+      <th>AP</th>
+      <th>Brier</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>ExistingCalibratedLogistic</td>
+      <td>validation</td>
+      <td>0.7307</td>
+      <td>0.3917</td>
+      <td>0.1427</td>
+    </tr>
+    <tr>
+      <td>ExistingCalibratedLogistic</td>
+      <td>test</td>
+      <td>0.7553</td>
+      <td>0.4462</td>
+      <td>0.1363</td>
+    </tr>
+    <tr>
+      <td>EngineeredCalibratedLogistic</td>
+      <td>validation</td>
+      <td>0.7289</td>
+      <td>0.3900</td>
+      <td>0.1428</td>
+    </tr>
+    <tr>
+      <td>EngineeredCalibratedLogistic</td>
+      <td>test</td>
+      <td>0.7480</td>
+      <td>0.4439</td>
+      <td>0.1368</td>
+    </tr>
+    <tr>
+      <td>EngineeredCalibratedBoost</td>
+      <td>validation</td>
+      <td>0.6975</td>
+      <td>0.3581</td>
+      <td>0.1472</td>
+    </tr>
+    <tr>
+      <td>EngineeredCalibratedBoost</td>
+      <td>test</td>
+      <td>0.7285</td>
+      <td>0.4035</td>
+      <td>0.1417</td>
+    </tr>
+  </tbody>
+</table></div><h3>Expand only the reviewed tier</h3><p>Existing approval: PD &lt;12%, ECL/EAD &lt;7%, collateral coverage ≥40%, with 70% collateral recovery. Proposed incremental eligibility: no original rejects, PD ≤15%, ECL/EAD ≤7% at stressed 50% recovery, coverage ≥40%. ECL=PD×LGD×EAD, LGD=clip(1−recovery×collateral/EAD, 10%, 90%). The 20% cutoff is an alternative sensitivity. Existing approvals are retained in the expansion comparison, not implicitly re-approved; all actual lending requires stress-screening, affordability, fair lending checks, verified PD horizon and manual approval.</p><div class="table-scroll"><table class="dataframe data">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Policy</th>
+      <th>Eligible loans</th>
+      <th>Added loans</th>
+      <th>Observed default rate</th>
+      <th>Stressed ECL/EAD</th>
+      <th>Observed loss proxy</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Existing approve rule</td>
+      <td>309</td>
+      <td>0</td>
+      <td>6.15%</td>
+      <td>3.19%</td>
+      <td>1.84%</td>
+    </tr>
+    <tr>
+      <td>Stress-screened existing</td>
+      <td>294</td>
+      <td>0</td>
+      <td>5.78%</td>
+      <td>2.97%</td>
+      <td>1.49%</td>
+    </tr>
+    <tr>
+      <td>Controlled PD &lt;=15% expansion</td>
+      <td>397</td>
+      <td>88</td>
+      <td>8.31%</td>
+      <td>3.18%</td>
+      <td>2.10%</td>
+    </tr>
+    <tr>
+      <td>Controlled PD &lt;=20% expansion</td>
+      <td>501</td>
+      <td>192</td>
+      <td>8.78%</td>
+      <td>3.27%</td>
+      <td>2.19%</td>
+    </tr>
+  </tbody>
+</table></div><h3>Do not hide incremental losses inside the blended portfolio</h3><div class="table-scroll"><table class="dataframe data">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Split</th>
+      <th>Policy</th>
+      <th>Added loans</th>
+      <th>Defaults</th>
+      <th>Observed default rate</th>
+      <th>Stressed ECL/EAD</th>
+      <th>Observed loss proxy</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>test</td>
+      <td>Controlled PD &lt;=15% expansion</td>
+      <td>88</td>
+      <td>14</td>
+      <td>15.91%</td>
+      <td>3.15%</td>
+      <td>2.87%</td>
+    </tr>
+    <tr>
+      <td>test</td>
+      <td>Controlled PD &lt;=20% expansion</td>
+      <td>192</td>
+      <td>25</td>
+      <td>13.02%</td>
+      <td>3.37%</td>
+      <td>2.63%</td>
+    </tr>
+    <tr>
+      <td>validation</td>
+      <td>Controlled PD &lt;=15% expansion</td>
+      <td>81</td>
+      <td>11</td>
+      <td>13.58%</td>
+      <td>4.00%</td>
+      <td>4.73%</td>
+    </tr>
+    <tr>
+      <td>validation</td>
+      <td>Controlled PD &lt;=20% expansion</td>
+      <td>176</td>
+      <td>22</td>
+      <td>12.50%</td>
+      <td>3.84%</td>
+      <td>3.53%</td>
+    </tr>
+  </tbody>
+</table></div><p>Propose capped corporate and retail pilots of INR 20 crore and INR 15 crore respectively, subject to approval. The 5% financing/operations hurdle in the row-level diagnostic is merely an illustrative single-period scenario; PD and rate horizons must be aligned before economic pricing or profit claims. Use verified expected margin after funding, servicing and losses; set single borrower and sector concentration limits, follow arrears and matured defaults, and stop new origination if limits are breached. Do not convert source EAD into Board crore amounts.</p><details><summary>Presentation question: Why allow higher PD?</summary><p>PD alone does not determine loss. Collateral and risk pricing may support a controlled expansion. Yet the 88 incremental test borrowers include 14 defaults. This is explicitly higher risk, so limits and validation are necessary.</p></details></section><section id="m3"><span class="eyebrow">Module 3 · Fraud Detection</span><h2>Maximize prevented loss net of investigation cost</h2><p>30,000 transactions; whole-date fit, later calibration, validation and test. Add log amount-to-history ratio, cyclical hour features and weekend flag; compare calibrated histogram boosting and XGBoost against the frozen calibrated Random Forest. XGBoost: 180 trees, depth 3, learning rate .06, L2=5. No ID or label leakage. Score cutoff chosen to minimize validation loss under a 10% alert-rate cap; ties favor fewer investigations. Calibrated XGBoost selected under planning stress.</p><div class="table-scroll"><table class="dataframe data">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Model</th>
+      <th>Split</th>
+      <th>AUC</th>
+      <th>AP</th>
+      <th>Brier</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>ExistingRF</td>
+      <td>validation</td>
+      <td>0.7756</td>
+      <td>0.1080</td>
+      <td>0.0211</td>
+    </tr>
+    <tr>
+      <td>ExistingRF</td>
+      <td>test</td>
+      <td>0.7845</td>
+      <td>0.1085</td>
+      <td>0.0235</td>
+    </tr>
+    <tr>
+      <td>Boost</td>
+      <td>validation</td>
+      <td>0.7754</td>
+      <td>0.1071</td>
+      <td>0.0204</td>
+    </tr>
+    <tr>
+      <td>Boost</td>
+      <td>test</td>
+      <td>0.7906</td>
+      <td>0.1096</td>
+      <td>0.0226</td>
+    </tr>
+    <tr>
+      <td>XGBoost</td>
+      <td>validation</td>
+      <td>0.7831</td>
+      <td>0.1050</td>
+      <td>0.0214</td>
+    </tr>
+    <tr>
+      <td>XGBoost</td>
+      <td>test</td>
+      <td>0.7925</td>
+      <td>0.1114</td>
+      <td>0.0236</td>
+    </tr>
+  </tbody>
+</table></div><h3>Cost-aware decision rule</h3><p>Planning scenario: missed fraud costs INR 10,000, 75% of alerted true-fraud losses prevented, INR 500 per alert. Cost=10,000×(actual frauds−0.75×TP)+500×alerts. Adverse case: 50% prevention and INR 750 per alert. The original case assumes 100% prevention and INR 500 only per false positive. All are hypothetical costs, not observed realized savings. Selected validation threshold 0.03996139; validation alert rate 6.82%, test 6.79%. Existing RF threshold 0.03711177.</p><div class="table-scroll"><table class="dataframe data">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Model</th>
+      <th>Cost scenario</th>
+      <th>Alerts</th>
+      <th>Detected frauds</th>
+      <th>False positives</th>
+      <th>Recall</th>
+      <th>Savings INR</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>XGBoost</td>
+      <td>Brief assumptions</td>
+      <td>406</td>
+      <td>64</td>
+      <td>342</td>
+      <td>44.76%</td>
+      <td>469,000</td>
+    </tr>
+    <tr>
+      <td>XGBoost</td>
+      <td>Planning stress</td>
+      <td>406</td>
+      <td>64</td>
+      <td>342</td>
+      <td>44.76%</td>
+      <td>277,000</td>
+    </tr>
+    <tr>
+      <td>XGBoost</td>
+      <td>Adverse stress</td>
+      <td>406</td>
+      <td>64</td>
+      <td>342</td>
+      <td>44.76%</td>
+      <td>15,500</td>
+    </tr>
+    <tr>
+      <td>ExistingRF</td>
+      <td>Brief assumptions</td>
+      <td>523</td>
+      <td>70</td>
+      <td>453</td>
+      <td>48.95%</td>
+      <td>473,500</td>
+    </tr>
+    <tr>
+      <td>ExistingRF</td>
+      <td>Planning stress</td>
+      <td>523</td>
+      <td>70</td>
+      <td>453</td>
+      <td>48.95%</td>
+      <td>263,500</td>
+    </tr>
+    <tr>
+      <td>ExistingRF</td>
+      <td>Adverse stress</td>
+      <td>523</td>
+      <td>70</td>
+      <td>453</td>
+      <td>48.95%</td>
+      <td>-42,250</td>
+    </tr>
+  </tbody>
+</table></div><p>Selected approach trades off detection and workload: 117 fewer alerts and six fewer detected frauds than the original policy. It gives lower case-assumption savings but better planning and adverse stress savings. Use for investigation prioritization, not automatic blocking; verify response times, fraud-label delay and actual prevention/cost rates before scaling. Proposed initial operations/validation cap: INR 5 crore, conditional on a justified budget and approvals.</p><details><summary>Presentation question: Is the lower recall a problem?</summary><p>Yes: some additional frauds are missed. We chose an economic cost-sensitive policy on validation, not maximum recall; compare the incremental prevention benefit against extra alert cost and investigation capacity.</p></details></section><section id="m4"><span class="eyebrow">Module 4 · Customer Analytics</span><h2>Test retention uplift rather than assume it</h2><p>5,000 customers, rare churn (1.78% overall). Exclude ID, churn label and synthetic CLV from churn predictors. New features: complaints/(relationship years+1), transactions per product, account/investment/loan balance relative to income. Compare calibrated balanced logistic (C=.1) and calibrated histogram boosting (60 iterations, 7 leaves, L2=5) with existing model and prior. Selection by validation average precision; business gate requires validation AUC≥.60 and AP≥1.2×prior. Gate fails. Existing CLV Ridge R²≈.99981 is a fit to a synthetic estimated target, not realized retained value.</p><div class="table-scroll"><table class="dataframe data">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Model</th>
+      <th>Split</th>
+      <th>AUC</th>
+      <th>AP</th>
+      <th>Brier</th>
+      <th>Churns</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>ExistingChurn</td>
+      <td>validation</td>
+      <td>0.5755</td>
+      <td>0.0359</td>
+      <td>0.0176</td>
+      <td>18</td>
+    </tr>
+    <tr>
+      <td>ExistingChurn</td>
+      <td>test</td>
+      <td>0.4153</td>
+      <td>0.0163</td>
+      <td>0.0178</td>
+      <td>18</td>
+    </tr>
+    <tr>
+      <td>TrainPrior</td>
+      <td>validation</td>
+      <td>0.5000</td>
+      <td>0.0180</td>
+      <td>0.0177</td>
+      <td>18</td>
+    </tr>
+    <tr>
+      <td>TrainPrior</td>
+      <td>test</td>
+      <td>0.5000</td>
+      <td>0.0180</td>
+      <td>0.0177</td>
+      <td>18</td>
+    </tr>
+    <tr>
+      <td>EngineeredBalancedLogistic</td>
+      <td>validation</td>
+      <td>0.5658</td>
+      <td>0.0315</td>
+      <td>0.0177</td>
+      <td>18</td>
+    </tr>
+    <tr>
+      <td>EngineeredBalancedLogistic</td>
+      <td>test</td>
+      <td>0.4332</td>
+      <td>0.0413</td>
+      <td>0.0177</td>
+      <td>18</td>
+    </tr>
+    <tr>
+      <td>EngineeredBoost</td>
+      <td>validation</td>
+      <td>0.5023</td>
+      <td>0.0205</td>
+      <td>0.0177</td>
+      <td>18</td>
+    </tr>
+    <tr>
+      <td>EngineeredBoost</td>
+      <td>test</td>
+      <td>0.5045</td>
+      <td>0.0191</td>
+      <td>0.0177</td>
+      <td>18</td>
+    </tr>
+  </tbody>
+</table></div><h3>Ranking comparison (top 20%)</h3><div class="table-scroll"><table class="dataframe data">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Ranking</th>
+      <th>Selected</th>
+      <th>Churns captured</th>
+      <th>Churn capture</th>
+      <th>Mean predicted CLV</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>CLV only</td>
+      <td>200</td>
+      <td>1.0000</td>
+      <td>5.56%</td>
+      <td>140,356</td>
+    </tr>
+    <tr>
+      <td>Churn only</td>
+      <td>200</td>
+      <td>4.0000</td>
+      <td>22.22%</td>
+      <td>70,659</td>
+    </tr>
+    <tr>
+      <td>Churn times CLV</td>
+      <td>200</td>
+      <td>0.0000</td>
+      <td>0.00%</td>
+      <td>135,060</td>
+    </tr>
+    <tr>
+      <td>Random expectation</td>
+      <td>200</td>
+      <td>3.6000</td>
+      <td>20.00%</td>
+      <td>66,843</td>
+    </tr>
+  </tbody>
+</table></div><p>Design a randomized trial with verified eligible customers and treatment/control assignment. Use incremental retained contribution, not predicted CLV alone. If offer cost is C and the incremental realized value per prevented churn is V, break-even absolute churn reduction is C/V. For example a contact cost equal to 0.25% of average estimated CLV and 50% realization requires a 0.5 percentage-point absolute reduction. Check statistical power: at a 1.8% baseline, 500 controls would yield about nine expected churns, so a small trial cannot establish modest uplift. Start with low-cost tests, expand sample size/duration before scaling. Conditional cap INR 0.1 crore, not a spending target.</p><details><summary>Presentation question: How is ML valuable if churn AUC is poor?</summary><p>CLV helps define a test population, but neither a ranking nor a synthetic CLV fit proves retention uplift. An experiment establishes financial value; do not overclaim predictive skill.</p></details></section><section id="m8"><span class="eyebrow">Module 8 · Derivatives</span><h2>Hedging is an economic risk decision, not a prediction contest</h2><p>10,000 option quotes; 6,000/2,000/2,000 prior cross-sectional split, not chronological. Benchmark European no-dividend Black–Scholes. New features: log and forward log moneyness, √time, volatility×√time, Black–Scholes/spot and lower bound/spot. Learn a proportional pricing residual scaled by max(BS price, 1% of spot), using Ridge (alpha 100) or absolute-loss histogram boosting (100 iterations, 9 leaves, L2=5). Separately estimate implied volatility for strictly admissible quotes by bisection; 9,640 valid inversions. Fit Ridge (alpha 150) to log(IV/source volatility), using admissible training observations only; forecast using supplied volatility and ex-ante option inputs, not the observed market price. All methods are evaluated on all validation/test quotes, including flagged invalid market observations. Clip ML price to pointwise bounds. No observation dates, actual positions, spreads or contract multipliers are available.</p><div class="table-scroll"><table class="dataframe data">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Method</th>
+      <th>Split</th>
+      <th>MAE</th>
+      <th>RMSE</th>
+      <th>Scaled MAE</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Black-Scholes</td>
+      <td>validation</td>
+      <td>6.0727</td>
+      <td>10.4838</td>
+      <td>0.0515</td>
+    </tr>
+    <tr>
+      <td>Black-Scholes</td>
+      <td>test</td>
+      <td>5.8097</td>
+      <td>9.5527</td>
+      <td>0.0563</td>
+    </tr>
+    <tr>
+      <td>Existing Ridge residual</td>
+      <td>validation</td>
+      <td>6.0792</td>
+      <td>10.4872</td>
+      <td>0.0517</td>
+    </tr>
+    <tr>
+      <td>Existing Ridge residual</td>
+      <td>test</td>
+      <td>5.8358</td>
+      <td>9.5611</td>
+      <td>0.0579</td>
+    </tr>
+    <tr>
+      <td>Existing RF residual</td>
+      <td>validation</td>
+      <td>6.1679</td>
+      <td>10.5703</td>
+      <td>0.0527</td>
+    </tr>
+    <tr>
+      <td>Existing RF residual</td>
+      <td>test</td>
+      <td>6.0104</td>
+      <td>9.8995</td>
+      <td>0.0565</td>
+    </tr>
+    <tr>
+      <td>Relative residual Ridge</td>
+      <td>validation</td>
+      <td>6.2132</td>
+      <td>10.8895</td>
+      <td>0.0521</td>
+    </tr>
+    <tr>
+      <td>Relative residual Ridge</td>
+      <td>test</td>
+      <td>5.9442</td>
+      <td>9.9656</td>
+      <td>0.0573</td>
+    </tr>
+    <tr>
+      <td>Relative residual robust boosting</td>
+      <td>validation</td>
+      <td>6.1121</td>
+      <td>10.6476</td>
+      <td>0.0519</td>
+    </tr>
+    <tr>
+      <td>Relative residual robust boosting</td>
+      <td>test</td>
+      <td>5.8915</td>
+      <td>9.7380</td>
+      <td>0.0566</td>
+    </tr>
+    <tr>
+      <td>Implied-volatility adjustment</td>
+      <td>validation</td>
+      <td>7.2151</td>
+      <td>11.7518</td>
+      <td>0.0633</td>
+    </tr>
+    <tr>
+      <td>Implied-volatility adjustment</td>
+      <td>test</td>
+      <td>6.9491</td>
+      <td>10.8312</td>
+      <td>0.0675</td>
+    </tr>
+  </tbody>
+</table></div><p>Black–Scholes retains the lowest validation MAE and test MAE 5.8097 (source price units). There are 359 quotes outside the specified bounds at the 0.01 tolerance. The proportional or IV models do not justify substitution or arbitrage trading.</p><h3>Protective put: actual dataset row, hypothetical position</h3><p>Option 7001075, TITAN put; spot 2,663.76, strike 2,663.62, maturity 1.5476 years, volatility 16.06%, rate 6.47%. Assume 100 shares and 100 option units with multiplier one, at theoretical premium 99.645 each. Full repricing uses the shocked spot/volatility/maturity; P&amp;L is theoretical mark-to-model before fees, carry and financing. A matching protective put reduces downside but sacrifices some upside and exposes the holder to volatility changes. The different delta-hedge experiment starts with 100 long put units and buys 27.38 underlying units to neutralize initial delta; it is not the same as a stock-plus-put hedge.</p><div class="table-scroll"><table class="dataframe data">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Spot shock</th>
+      <th>Vol change (pp)</th>
+      <th>Days</th>
+      <th>Stock only P&amp;L</th>
+      <th>Stock + put P&amp;L</th>
+      <th>Hedge benefit</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>-20.00%</td>
+      <td>+0.0</td>
+      <td>0</td>
+      <td>-53,275</td>
+      <td>-27,931</td>
+      <td>25,344</td>
+    </tr>
+    <tr>
+      <td>-10.00%</td>
+      <td>+0.0</td>
+      <td>0</td>
+      <td>-26,638</td>
+      <td>-16,847</td>
+      <td>9,790</td>
+    </tr>
+    <tr>
+      <td>-5.00%</td>
+      <td>+5.0</td>
+      <td>0</td>
+      <td>-13,319</td>
+      <td>-3,131</td>
+      <td>10,188</td>
+    </tr>
+    <tr>
+      <td>0.00%</td>
+      <td>+0.0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>10.00%</td>
+      <td>+0.0</td>
+      <td>0</td>
+      <td>26,638</td>
+      <td>21,266</td>
+      <td>-5,372</td>
+    </tr>
+    <tr>
+      <td>20.00%</td>
+      <td>+0.0</td>
+      <td>0</td>
+      <td>53,275</td>
+      <td>45,275</td>
+      <td>-8,000</td>
+    </tr>
+    <tr>
+      <td>0.00%</td>
+      <td>-5.0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>-5,223</td>
+      <td>-5,223</td>
+    </tr>
+    <tr>
+      <td>-10.00%</td>
+      <td>+10.0</td>
+      <td>30</td>
+      <td>-26,638</td>
+      <td>-5,115</td>
+      <td>21,523</td>
+    </tr>
+    <tr>
+      <td>-10.00%</td>
+      <td>-5.0</td>
+      <td>30</td>
+      <td>-26,638</td>
+      <td>-22,435</td>
+      <td>4,203</td>
+    </tr>
+  </tbody>
+</table></div><p>At −10% spot and unchanged volatility, the stock-only loss is 26,637.60 source units and the stock-plus-put loss is 16,847.26 (36.75% lower). At +10% spot the gains are 26,637.60 and 21,266.05, reflecting the insurance trade-off. At expiry the theoretical payoff floor yields a loss limit of 9,978.50 source units (assuming the modeled entry premium and no fees, carry, basis, settlement or counterparty risk); interim mark-to-market losses need not obey that expiry floor. Do not claim these are executable profits or actual exposure.</p><h3>Conditional hedge budget</h3><p>Keep INR 50 crore for derivatives hedging, with a proposed INR 5 crore initial premium/margin budget subject to verified exposures, simultaneous quotes, multiplier, approved counterparties, tenor and Greek/stress limits. Not an INR 5 crore notional exposure or standalone speculative trading fund. Monitor delta, gamma, vega, liquidity, transaction costs and rehedging needs; scale only when stress losses improve after hedge cost.</p><details><summary>Presentation question: Why allocate money if ML pricing did not win?</summary><p>Black–Scholes is a transparent benchmark. A protective put has economic value from its nonlinear payoff and reduction in downside exposure, regardless of whether ML beats the analytical pricing model.</p></details></section><section id="m9"><span class="eyebrow">Module 9 · Integrated Capital Allocation</span><h2>Illustrative staged release policy</h2><p>Maintain the latest HFT-adjusted planning envelopes, not a claimed optimal solution. Initial conditional caps are maximum proposed stage amounts, subject to specific evidence and business approval; no automatic live risk release. Unspent amounts remain within the respective envelopes, not additive liquidity. The new HFT envelope includes INR 1 crore for validation and INR 2 crore for conditional live pilot, with INR 7 crore scaling reserve. Treasury confirmation is required for the INR 10 crore transfer from liquidity.</p><div class="table-scroll"><table class="dataframe data">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Business envelope</th>
+      <th>Envelope (crore)</th>
+      <th>Conditional first stage</th>
+      <th>Remaining</th>
+      <th>Release gates</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Corporate lending</td>
+      <td>220</td>
+      <td>20.0000</td>
+      <td>200.0000</td>
+      <td>Conditional risk-based lending pilot; individual underwriting and verified PD horizon, stress LGD and affordability</td>
+    </tr>
+    <tr>
+      <td>Retail lending</td>
+      <td>160</td>
+      <td>15.0000</td>
+      <td>145.0000</td>
+      <td>Conditional affordability and collateral-screened pilot; monitor vintage losses</td>
+    </tr>
+    <tr>
+      <td>Digital banking / fraud</td>
+      <td>150</td>
+      <td>5.0000</td>
+      <td>145.0000</td>
+      <td>Conditional investigation pilot and fraud operations; cost/mitigation and staffing verification; no automatic block</td>
+    </tr>
+    <tr>
+      <td>Wealth / retention</td>
+      <td>60</td>
+      <td>0.1000</td>
+      <td>59.9000</td>
+      <td>Conditional randomized contact experiment, spend capped by verified offer costs and break-even uplift</td>
+    </tr>
+    <tr>
+      <td>Equity investments</td>
+      <td>90</td>
+      <td>10.0000</td>
+      <td>80.0000</td>
+      <td>Conditional diversified equity pilot after prospective net risk-adjusted comparison and data verification</td>
+    </tr>
+    <tr>
+      <td>Liquidity reserve</td>
+      <td>260</td>
+      <td>0.0000</td>
+      <td>260.0000</td>
+      <td>Treasury liquidity floor must be verified before transfer to HFT</td>
+    </tr>
+    <tr>
+      <td>Derivatives hedging</td>
+      <td>50</td>
+      <td>5.0000</td>
+      <td>45.0000</td>
+      <td>Conditional hedge premium/margin buffer only against verified positions, contract terms and stress loss; not speculative notional</td>
+    </tr>
+    <tr>
+      <td>HFT research and conditional trading</td>
+      <td>10</td>
+      <td>3.0000</td>
+      <td>7.0000</td>
+      <td>1 data/validation + 2 conditional live pilot; 7 reserve; 60 prospective sessions and executable cost/fill evidence</td>
+    </tr>
+  </tbody>
+</table></div><div class="callout"><b>Reconciled:</b> INR 1,000 crore = INR 58.1 crore conditional initial-stage caps + INR 941.9 crore remaining reserve/envelopes. Automatic live release = INR 0 crore. These figures are proposed risk-policy limits, not estimated funding requirements or permission to deploy. Liquidity itself remains a treasury reserve, not an investment pilot.</div><p>Sequence: establish data definitions and verified prices; perform controlled paper/shadow tests; authorize a limited funded pilot where supported; monitor financial outcomes, risk, customer impact and exceptions; independently approve scaling or stop. The current paper evidence is insufficient for automatic risk release. Module 1 project diligence remains within relevant business-owner budgets subject to approval; do not add a duplicate corporate lending amount.</p></section><section id="reproduce"><h2>Reproducibility and limitations</h2><p>See README.md for run commands and requirements. Nine verification tests pass (NPV reconciliation, validation selection, credit eligibility and defaults, fraud counts/costs and capacity, option bounds/IV inversion, protective-put accounting, budget reconciliation). Tests are software checks, not proof of model validity. See CSVs in outputs/ for evidence; all previous test slices have been examined. Proposed allocations remain provisional pending review, and this extension does not replace the complete submission report or deck.</p></section></main></body></html>

@@ -1,0 +1,5 @@
+Scenario,Outflow_Increase,Inflow_Reduction,Gap_95th_Percentile,Minimum_Coverage_Positive_Gap,Buffer_Exceedances,Maximum_Shortfall
+No added stress,0.0,0.0,1183.802,6.613425011043174,0,0.0
+Base stress,0.2,0.15,2224.4419,3.9310306130640953,0,0.0
+Severe stress,0.4,0.3,3264.8952000000004,2.7780392845856987,0,0.0
+Extreme sensitivity,1.0,0.5,5955.336499999999,1.6062976238935525,0,0.0

@@ -1,0 +1,15 @@
+{
+  "selected_method": "BS only",
+  "quote_observation_date_present": false,
+  "lower_bound_formula": "Call max(S-K exp(-rT),0); Put max(K exp(-rT)-S,0)",
+  "upper_bound_formula": "Call S; Put K exp(-rT)",
+  "price_scope": "European no-dividend options, no model bid-ask spread",
+  "greek_units": {
+    "Delta": "underlying units per option unit",
+    "Gamma": "delta change per one price-unit increase",
+    "Vega": "price change per absolute 1.0 volatility change",
+    "Vega_Per_1pct": "price change per 0.01 volatility change",
+    "Theta_Per_Day": "calendar-time decay per day, 365-day convention",
+    "Rho_Per_1pct": "price change per 0.01 interest-rate change"
+  }
+}

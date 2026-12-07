@@ -1,0 +1,71 @@
+{
+  "01": {
+    "module": "Corporate Finance",
+    "core": "classification_modules.py::module1",
+    "research": "Research_Extensions/Calculated_Risk_Modules_1_4_8/src/review.py",
+    "status": "Return scenario and NPV diligence; selected train-prior baseline",
+    "notebook": "executed (v2)"
+  },
+  "02": {
+    "module": "Credit Risk",
+    "core": "classification_modules.py::module2",
+    "research": "Research_Extensions/Calculated_Risk_Modules_1_4_8/src/review.py",
+    "status": "Calibrated PD and stressed ECL; controlled 15% PD expansion",
+    "notebook": "executed (v2)"
+  },
+  "03": {
+    "module": "Fraud Detection",
+    "core": "classification_modules.py::module3",
+    "research": "Research_Extensions/Calculated_Risk_Modules_1_4_8/src/review.py",
+    "status": "XGBoost cost-aware investigation queue, with original Isolation Forest",
+    "notebook": "executed (v2)"
+  },
+  "04": {
+    "module": "Customer Analytics",
+    "core": "classification_modules.py::module4",
+    "research": "Research_Extensions/Calculated_Risk_Modules_1_4_8/src/review.py",
+    "status": "CLV / churn audit; randomized uplift experiment, not automated scoring",
+    "notebook": "executed (v2)"
+  },
+  "05": {
+    "module": "Equity Markets",
+    "core": "market_modules.py::module5_6",
+    "research": "Research_Extensions/Market_Forecasting_and_Portfolio/turnover_risk_upgrade.py",
+    "status": "5/10/20-session forecasts, regime feature interactions, time-aware refits",
+    "notebook": "executed (v2)",
+    "signal_audit": "tools/signal_audit.py -> outputs/m5_signal_audit.json (v2: why ML cannot pick stocks on this data)"
+  },
+  "06": {
+    "module": "Portfolio Optimization",
+    "core": "market_modules.py::module5_6",
+    "research": "Research_Extensions/Market_Forecasting_and_Portfolio/turnover_risk_upgrade.py",
+    "status": "Diversification, shrinkage, GARCH, Black-Litterman, turnover/no-trade",
+    "notebook": "executed (v2)"
+  },
+  "07": {
+    "module": "HFT",
+    "core": "risk_modules.py::module9",
+    "research": "Research_Extensions/HFT_Advanced/hft_upgrade.py",
+    "status": "Weighted classification and XGBoost economic trade selection",
+    "notebook": "executed (v2)"
+  },
+  "08": {
+    "module": "Derivatives",
+    "core": "risk_modules.py::module10",
+    "research": "Research_Extensions/Calculated_Risk_Modules_1_4_8/src/review.py",
+    "status": "Black-Scholes, residual/IV challengers and protective put stress",
+    "notebook": "executed (v2)"
+  },
+  "09": {
+    "module": "Integrated Capital Allocation",
+    "core": "run_analysis.py::module11",
+    "research": "Research_Extensions/Calculated_Risk_Modules_1_4_8/src/review.py",
+    "status": "INR 1,000 crore allocation, 58.1 conditional caps, no automatic release",
+    "evidence_tool": "tools/allocation_evidence.py",
+    "notebook": "executed (v2)"
+  },
+  "_v2": {
+    "report_figures": "tools/report_assets.py -> report_assets/",
+    "code_guide": "CODE_GUIDE.md"
+  }
+}

@@ -1,0 +1,219 @@
+{
+  "module1": {
+    "selected": "TrainPrior",
+    "validation_auc": 0.5,
+    "test_auc": 0.5,
+    "priority_diligence": 5,
+    "original_reviews": 7,
+    "scenarios": [
+      {
+        "scenario": "Original base",
+        "positive_expected_npv": 0,
+        "positive_success_npv_at_p1": 6,
+        "positive_expected_npv_low_medium_risk": 0,
+        "median_expected_npv_source_units": -76.73210517528163
+      },
+      {
+        "scenario": "Original upside",
+        "positive_expected_npv": 7,
+        "positive_success_npv_at_p1": 29,
+        "positive_expected_npv_low_medium_risk": 5,
+        "median_expected_npv_source_units": -45.340974586230914
+      },
+      {
+        "scenario": "Operating cost total over 3 years",
+        "positive_expected_npv": 10,
+        "positive_success_npv_at_p1": 45,
+        "positive_expected_npv_low_medium_risk": 8,
+        "median_expected_npv_source_units": -36.2729211187103
+      },
+      {
+        "scenario": "5 years flat year-3 revenue",
+        "positive_expected_npv": 33,
+        "positive_success_npv_at_p1": 63,
+        "positive_expected_npv_low_medium_risk": 27,
+        "median_expected_npv_source_units": -35.29184337680654
+      },
+      {
+        "scenario": "5 years and adverse revenues/costs",
+        "positive_expected_npv": 6,
+        "positive_success_npv_at_p1": 23,
+        "positive_expected_npv_low_medium_risk": 4,
+        "median_expected_npv_source_units": -77.98404161731875
+      }
+    ]
+  },
+  "module2": {
+    "selected": "ExistingCalibratedLogistic",
+    "test_auc": 0.7553246883606546,
+    "test_brier": 0.1363121668051307
+  },
+  "module3": {
+    "selected": "XGBoost",
+    "threshold": 0.03996139350661061,
+    "test_base": {
+      "model": "XGBoost",
+      "policy": "Cost-aware threshold",
+      "split": "test",
+      "scenario": "Brief assumptions",
+      "threshold": 0.03996139350661061,
+      "alerts": 406,
+      "alert_rate": 0.0678816251462966,
+      "tp": 64,
+      "fp": 342,
+      "fn": 79,
+      "precision": 0.15763546798029557,
+      "recall": 0.44755244755244755,
+      "cost": 961000.0,
+      "saving": 469000.0,
+      "selected_new_policy": true
+    },
+    "test_stress": {
+      "model": "XGBoost",
+      "policy": "Cost-aware threshold",
+      "split": "test",
+      "scenario": "Planning stress",
+      "threshold": 0.03996139350661061,
+      "alerts": 406,
+      "alert_rate": 0.0678816251462966,
+      "tp": 64,
+      "fp": 342,
+      "fn": 79,
+      "precision": 0.15763546798029557,
+      "recall": 0.44755244755244755,
+      "cost": 1153000.0,
+      "saving": 277000.0,
+      "selected_new_policy": true
+    }
+  },
+  "module4": {
+    "selected": "ExistingChurn",
+    "gate": false,
+    "test_auc": 0.4152523195293053,
+    "test_ap": 0.016266384908945372
+  },
+  "module8": {
+    "selected": "Black-Scholes",
+    "test_mae": 5.809726232159746,
+    "outside_bounds": 359,
+    "iv_available": 9640,
+    "sample_option": 7001075,
+    "delta_hedge_qty": 27.380949475495708,
+    "stress": [
+      {
+        "spot_shock": -0.1,
+        "volatility_abs_shock": 0,
+        "elapsed_days": 0,
+        "option_qty_long": 100,
+        "underlying_hedge_qty": 27.380949475495708,
+        "option_base_price": 99.64495217107765,
+        "option_stress_price": 197.5483281942295,
+        "unhedged_pnl_source_units": 9790.337602315185,
+        "delta_hedged_pnl_source_units": 2496.709804830547,
+        "delta_gamma_vega_approx_without_theta": 9513.25390583907
+      },
+      {
+        "spot_shock": 0.1,
+        "volatility_abs_shock": 0,
+        "elapsed_days": 0,
+        "option_qty_long": 100,
+        "underlying_hedge_qty": 27.380949475495708,
+        "option_base_price": 99.64495217107765,
+        "option_stress_price": 45.92945623926704,
+        "unhedged_pnl_source_units": -5371.549593181061,
+        "delta_hedged_pnl_source_units": 1922.0782043035888,
+        "delta_gamma_vega_approx_without_theta": -5074.00168913021
+      },
+      {
+        "spot_shock": -0.05,
+        "volatility_abs_shock": 0.05,
+        "elapsed_days": 0,
+        "option_qty_long": 100,
+        "underlying_hedge_qty": 27.380949475495708,
+        "option_base_price": 99.64495217107765,
+        "option_stress_price": 201.5199559430515,
+        "unhedged_pnl_source_units": 10187.500377197386,
+        "delta_hedged_pnl_source_units": 6540.686478455062,
+        "delta_gamma_vega_approx_without_theta": 9718.480370485595
+      },
+      {
+        "spot_shock": 0.05,
+        "volatility_abs_shock": -0.05,
+        "elapsed_days": 0,
+        "option_qty_long": 100,
+        "underlying_hedge_qty": 27.380949475495708,
+        "option_base_price": 99.64495217107765,
+        "option_stress_price": 25.320739773276784,
+        "unhedged_pnl_source_units": -7432.421239780087,
+        "delta_hedged_pnl_source_units": -3785.6073410377617,
+        "delta_gamma_vega_approx_without_theta": -8608.667316308376
+      },
+      {
+        "spot_shock": 0,
+        "volatility_abs_shock": 0.05,
+        "elapsed_days": 0,
+        "option_qty_long": 100,
+        "underlying_hedge_qty": 27.380949475495708,
+        "option_base_price": 99.64495217107765,
+        "option_stress_price": 156.39220587392037,
+        "unhedged_pnl_source_units": 5674.725370284273,
+        "delta_hedged_pnl_source_units": 5674.725370284273,
+        "delta_gamma_vega_approx_without_theta": 5516.75994465466
+      },
+      {
+        "spot_shock": 0,
+        "volatility_abs_shock": -0.05,
+        "elapsed_days": 0,
+        "option_qty_long": 100,
+        "underlying_hedge_qty": 27.380949475495708,
+        "option_base_price": 99.64495217107765,
+        "option_stress_price": 47.41367437869087,
+        "unhedged_pnl_source_units": -5223.127779238677,
+        "delta_hedged_pnl_source_units": -5223.127779238677,
+        "delta_gamma_vega_approx_without_theta": -5516.75994465466
+      },
+      {
+        "spot_shock": 0,
+        "volatility_abs_shock": 0,
+        "elapsed_days": 30,
+        "option_qty_long": 100,
+        "underlying_hedge_qty": 27.380949475495708,
+        "option_base_price": 99.64495217107765,
+        "option_stress_price": 99.29798586727259,
+        "unhedged_pnl_source_units": -34.69663038050612,
+        "delta_hedged_pnl_source_units": -34.69663038050612,
+        "delta_gamma_vega_approx_without_theta": 0.0
+      },
+      {
+        "spot_shock": -0.1,
+        "volatility_abs_shock": 0.1,
+        "elapsed_days": 30,
+        "option_qty_long": 100,
+        "underlying_hedge_qty": 27.380949475495708,
+        "option_base_price": 99.64495217107765,
+        "option_stress_price": 314.8704177982256,
+        "unhedged_pnl_source_units": 21522.546562714797,
+        "delta_hedged_pnl_source_units": 14228.918765230159,
+        "delta_gamma_vega_approx_without_theta": 20546.77379514839
+      },
+      {
+        "spot_shock": 0.1,
+        "volatility_abs_shock": 0.1,
+        "elapsed_days": 30,
+        "option_qty_long": 100,
+        "underlying_hedge_qty": 27.380949475495708,
+        "option_base_price": 99.64495217107765,
+        "option_stress_price": 140.1766123885568,
+        "unhedged_pnl_source_units": 4053.1660217479157,
+        "delta_hedged_pnl_source_units": 11346.793819232566,
+        "delta_gamma_vega_approx_without_theta": 5959.51820017911
+      }
+    ]
+  },
+  "capital": {
+    "budget": 1000.0,
+    "conditional_initial_caps": 58.1,
+    "remaining_reserved": 941.9,
+    "automatic_release": 0.0
+  }
+}

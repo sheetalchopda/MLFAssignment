@@ -1,0 +1,2 @@
+pilot_envelope_INR,per_order_max_INR,top_depth_fraction,median_training_vol_bps,signals,nonzero_sizing_examples,median_notional_if_signal_INR,max_notional_INR,units_verified,actual_order_allowed
+20000000,100000.0,0.01,5.56,8073,7807,12984.1296,41610.6916,False,False

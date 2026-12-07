@@ -1,0 +1,9 @@
+,mean_abs_shap,direction
+Risk_Rating,0.8562252980442869,category effect
+Business_Unit,0.5708038792041585,category effect
+Operating_Cost,0.5280509197498449,higher → more likely
+Initial_Investment,0.21095538962110852,higher → less likely
+Competition_Index,0.19727625396206233,higher → less likely
+GDP_Growth,0.17164443782398256,higher → more likely
+Interest_Rate,0.12058796068861276,higher → less likely
+Business_Growth,0.08603871769767553,higher → more likely

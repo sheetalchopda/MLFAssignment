@@ -1,0 +1,18 @@
+{
+  "stock_cap": 0.2,
+  "sector_cap": 0.3,
+  "min_effective_holdings": 8.0,
+  "risk_aversion": 4.0,
+  "covariance_lookback_sessions": 60,
+  "fee_bps": 10.0,
+  "rebalance_interval_sessions": 5,
+  "signal_to_execution_delay_sessions": 1,
+  "strategy_comparison_scope": "retrospective synthetic-market research; not an investment deployment approval",
+  "parameter_status": "Illustrative pre-specified overlay for discussion, not tuned on holdout performance",
+  "market_data_quality_gate": "Unresolved OHLC/macro consistency defects; do not deploy",
+  "total_rebalances": 58,
+  "fallback_counts": {
+    "Markowitz + diversification limits": 0,
+    "ML + diversification limits": 0
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "status": "passed",
+  "code_cells_executed_in_order": 15,
+  "cell_numbers": [
+    3,
+    5,
+    7,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    19,
+    21,
+    23,
+    25,
+    27,
+    29
+  ],
+  "full_analysis_results_match_within_tolerance": true,
+  "relative_tolerance": 1e-10,
+  "absolute_tolerance": 1e-12,
+  "numerical_difference_count": 97,
+  "maximum_absolute_numerical_difference": 1.6653345369377348e-14,
+  "categorical_results_identical": true,
+  "included_regression_tests_passed": 45,
+  "elapsed_seconds": 27.83,
+  "notebook_sha256": "18ef858776f6cc83e2134b268f62ebce77cd628096c50627cdd06074146cb840",
+  "analysis_code_fingerprints": {
+    "run_analysis.py": "941cbb937323087807af22c5294c3e1ccfd1b21226e2309ee16f86cb579b1122",
+    "classification_modules.py": "3bcfce025e7aec279fe6de87265cd2490d02cb4fc6b8c5f9cff22120d6accd6b",
+    "ml_utils.py": "b67d4de95ed1f357a6c58cf57f0ab1d8a897d0fa6f97446e4d5ef2fdb7439c2d",
+    "market_modules.py": "db6e7498a107c527b32fab99ff1a7126a28622a7ddc1df07ac1e43f1144f7883",
+    "risk_modules.py": "c4bb53032e7beac198a104f0eb40e4c698ed07d90e52da45a1de5eb46912aecc"
+  },
+  "results_sha256": "c9a94d40f7551e61ca975a6eb3ffb847206cae5de45cb509ef0e0962f36a3029",
+  "method": "Executed every code cell in order in an isolated copy with the tested Python runtime, including the full pipeline and unittest suite. Numerical comparisons allow insignificant floating-point reductions from parallel libraries. This checks Python cells, not an actual hosted Colab session."
+}

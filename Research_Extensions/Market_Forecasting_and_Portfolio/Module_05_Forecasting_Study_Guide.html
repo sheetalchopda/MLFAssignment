@@ -1,0 +1,267 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Module 5 — Multi-horizon forecasting</title><style>*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#192b3c;font:16px/1.65 system-ui,-apple-system,Segoe UI,sans-serif}main{max-width:1120px;margin:auto;padding:32px 28px 64px}header{background:#143047;color:white;border-radius:18px;padding:34px 36px}header p{max-width:850px;color:#d4e6ee;margin-bottom:0}h1{font-size:clamp(29px,4vw,44px);line-height:1.12;margin:10px 0 14px}h2{font-size:25px;margin:0 0 12px;line-height:1.25}h3{font-size:19px;margin:20px 0 8px}p{margin:10px 0}nav{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}nav a{color:#0b5b73;background:#fff;padding:9px 15px;border:1px solid #cedde4;border-radius:8px;text-decoration:none;font-weight:600}section{background:#fff;border:1px solid #e0e7ee;border-radius:13px;padding:26px 30px;margin-top:16px}aside{border-left:4px solid #cc8c25;padding:14px 17px;background:#fff8e9;border-radius:4px;margin:15px 0}small,.muted{color:#586f7f;font-size:13px}.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:12px;font-weight:700;color:#89d5df}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:15px 0}.metric{border:1px solid #dbe6ed;border-radius:10px;padding:15px}.metric b{font-size:28px;line-height:1.1;color:#075a70;display:block}.metric span{font-size:13px;color:#586f7f}.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;min-width:530px;margin:10px 0}th{text-align:left;background:#eaf1f6;color:#234559;padding:10px 12px;white-space:nowrap}td{padding:10px 12px;border-bottom:1px solid #e7eef3;vertical-align:top}td:not(:first-child){font-variant-numeric:tabular-nums}code,.formula{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.formula{background:#edf5f8;border-radius:8px;padding:14px;overflow:auto;white-space:normal;color:#20485c;font-size:14px}details{padding:13px 0;border-top:1px solid #dbe5ec}summary{cursor:pointer;font-weight:650}img{max-width:100%;height:auto;display:block;margin:15px auto}a{color:#176580}footer{font-size:13px;color:#607589;margin:24px 0}ul{padding-left:22px}li{margin:6px 0}@media(max-width:600px){main{padding:16px 12px 40px}header{padding:23px 20px}section{padding:20px 16px}th,td{padding:8px}}@media print{body{background:white}main{max-width:none;padding:0}header{background:white;color:#143047;border:1px solid #aaa}header p,.eyebrow{color:#143047}section{break-inside:avoid;border-radius:0}nav{display:none}}</style></head><body><main><header><div class="eyebrow">NovaFin | Machine Learning in Finance | Research supplement</div><h1>Module 5 — Multi-horizon forecasting</h1><p>Relative-return Ridge, causal market-regime features and leakage-aware model comparison.</p></header><nav><a href="Module_05_Forecasting_Study_Guide.html">Module 5: Forecasting</a><a href="Module_06_Portfolio_Study_Guide.html">Module 6: Portfolio</a></nav><section><h2>1. What changed and why?</h2><div class="metrics"><div class="metric"><b>5 / 10 / 20</b><span>Forecast horizons in sessions</span></div><div class="metric"><b>504</b><span>Mature historical dates per fit</span></div><div class="metric"><b>21</b><span>Sessions between forecast refits</span></div><div class="metric"><b>66</b><span>Numerical features in regime model</span></div></div><p>We forecast comparable percentage returns, not nominal price levels. A 20-session horizon may reveal slower trends, but that hypothesis must beat a simple benchmark. We use relative returns to focus on ranking stocks against their contemporaries.</p><div class="formula">y(h,t) = Close(t+h+1) / Close(t+1) − 1<br>relative target = y(h,t) − cross-sectional mean y(h,t)</div><p>Signal at close t; execute at close t+1; a five-session holding ends at close t+6. Longer-horizon target ends at t+11 or t+21. For the five-session optimizer, approximate a five-day forecast as 5/h × the predicted h-day cumulative return. This is a scaling assumption, not a separately fitted five-day forecast.</p></section><section><h2>2. Model, features and rationale</h2><p><b>Ridge Regression:</b> standardized numeric inputs, one-hot ticker and sector, and L2 regularization α=300. Fit the cross-sectionally centered target, center the predictions by date, and restore the rolling training mean. This prevents arbitrary differences in overall market-level forecasts from driving a purely relative model. The same 46 inputs form the non-regime control. The regime variant adds 20 features.</p><div class="tablewrap"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Family</th>
+      <th>Features</th>
+      <th>Why</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Price momentum</td>
+      <td>1, 3, 5, 10, 20, 60-day returns; lagged 5-day return</td>
+      <td>Trend and short-term reversal</td>
+    </tr>
+    <tr>
+      <td>Risk</td>
+      <td>10, 20, 60-day volatility; downside volatility 20</td>
+      <td>Recent risk and losses</td>
+    </tr>
+    <tr>
+      <td>Technical</td>
+      <td>RSI 14; price / SMA 10, 20, 60</td>
+      <td>Overbought or oversold proxy; trend</td>
+    </tr>
+    <tr>
+      <td>Volume</td>
+      <td>log volume; volume z-score 20; 5-day log-volume change</td>
+      <td>Trading-activity changes</td>
+    </tr>
+    <tr>
+      <td>Relative</td>
+      <td>Sector-relative 5/20-day return; market momentum 20; momentum and volatility ranks</td>
+      <td>Relative strength and market context</td>
+    </tr>
+    <tr>
+      <td>Cross-sectional ranks</td>
+      <td>One rank for each of the 23 prior inputs</td>
+      <td>Normalize comparisons across 15 stocks</td>
+    </tr>
+    <tr>
+      <td>Regime</td>
+      <td>Market-proxy rolling volatility and trend; 6 rank interactions × 3 regimes</td>
+      <td>Permit relationships to change with conditions</td>
+    </tr>
+    <tr>
+      <td>Categorical</td>
+      <td>Ticker and sector indicators</td>
+      <td>Persistent stock and sector differences</td>
+    </tr>
+  </tbody>
+</table></div><p class="muted">Exact column names in design.json; all features use only contemporaneous or past Close/Volume/Ticker/Sector/Date. Scaling is fitted on each training window.</p></section><section><h2>3. How do we detect market regimes?</h2><p>Use daily equally weighted close-to-close returns as a market proxy, not the inconsistent supplied macro columns. Calculate 20-session compounded market-proxy trend and the sample standard deviation of its 20 daily returns.</p><div class="formula">Volatile: 20-session daily volatility &gt; 0.5097% (training 75th percentile)<br>Otherwise Uptrend: 20-session compounded return ≥ 0<br>Otherwise Downtrend</div><p>Threshold fixed on initial training features only. Six cross-sectional features (5/20/60-day return, volatility, volume z-score and sector-relative momentum ranks) interact with each regime. A Ridge model can estimate different coefficients across regimes without using future events.</p><aside>External conditions have not been observed directly. The regime proxy detects behavior in the prices, not verified earnings, news, VIX or monetary shocks. 11,419 OHLC rows are inconsistent and macro fields conflict across all 1,457 dates; we exclude those fields.</aside></section><section><h2>4. Validation and selection rules</h2><p>All label end dates must be strictly earlier than the refit date. Use 504 eligible dates, refit every 21 forecast dates, and compare horizons on common dates (197 validation and 271 test). Longer-horizon unavailable outcomes at dataset end remain missing and are excluded from forecast metrics; forecasts can still be used for the final five-day rebalance.</p><p><b>Approval gate:</b> validation rank IC &gt; 0.03, positive top-three minus bottom-three realized return spread, and MAE no worse than that horizon’s training-mean constant. No new candidate passes. The 20D regime model has the highest validation IC (0.0258) and is tested as a challenger; 5D relative Ridge remains the fallback research forecast.</p><div class="tablewrap"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Model</th>
+      <th>Partition</th>
+      <th>Dates</th>
+      <th>MAE</th>
+      <th>MAE / baseline</th>
+      <th>Rank IC</th>
+      <th>Top3 − bottom3</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>5D relative Ridge</td>
+      <td>validation</td>
+      <td>197</td>
+      <td>3.29%</td>
+      <td>1.0009</td>
+      <td>0.0133</td>
+      <td>0.04%</td>
+    </tr>
+    <tr>
+      <td>5D relative Ridge</td>
+      <td>test</td>
+      <td>271</td>
+      <td>3.17%</td>
+      <td>1.0078</td>
+      <td>-0.0021</td>
+      <td>-0.11%</td>
+    </tr>
+    <tr>
+      <td>5D regime Ridge</td>
+      <td>validation</td>
+      <td>197</td>
+      <td>3.29%</td>
+      <td>1.0028</td>
+      <td>-0.0009</td>
+      <td>-0.02%</td>
+    </tr>
+    <tr>
+      <td>5D regime Ridge</td>
+      <td>test</td>
+      <td>271</td>
+      <td>3.17%</td>
+      <td>1.0083</td>
+      <td>0.0106</td>
+      <td>-0.09%</td>
+    </tr>
+    <tr>
+      <td>10D relative Ridge</td>
+      <td>validation</td>
+      <td>197</td>
+      <td>4.65%</td>
+      <td>1.0032</td>
+      <td>0.0231</td>
+      <td>0.55%</td>
+    </tr>
+    <tr>
+      <td>10D relative Ridge</td>
+      <td>test</td>
+      <td>271</td>
+      <td>4.41%</td>
+      <td>1.0158</td>
+      <td>-0.0154</td>
+      <td>-0.10%</td>
+    </tr>
+    <tr>
+      <td>10D regime Ridge</td>
+      <td>validation</td>
+      <td>197</td>
+      <td>4.66%</td>
+      <td>1.0049</td>
+      <td>0.0153</td>
+      <td>0.10%</td>
+    </tr>
+    <tr>
+      <td>10D regime Ridge</td>
+      <td>test</td>
+      <td>271</td>
+      <td>4.42%</td>
+      <td>1.0170</td>
+      <td>-0.0002</td>
+      <td>-0.27%</td>
+    </tr>
+    <tr>
+      <td>20D relative Ridge</td>
+      <td>validation</td>
+      <td>197</td>
+      <td>6.79%</td>
+      <td>1.0215</td>
+      <td>0.0059</td>
+      <td>0.51%</td>
+    </tr>
+    <tr>
+      <td>20D relative Ridge</td>
+      <td>test</td>
+      <td>271</td>
+      <td>6.21%</td>
+      <td>1.0220</td>
+      <td>-0.0175</td>
+      <td>0.05%</td>
+    </tr>
+    <tr>
+      <td>20D regime Ridge</td>
+      <td>validation</td>
+      <td>197</td>
+      <td>6.80%</td>
+      <td>1.0230</td>
+      <td>0.0258</td>
+      <td>0.59%</td>
+    </tr>
+    <tr>
+      <td>20D regime Ridge</td>
+      <td>test</td>
+      <td>271</td>
+      <td>6.22%</td>
+      <td>1.0230</td>
+      <td>-0.0028</td>
+      <td>0.17%</td>
+    </tr>
+  </tbody>
+</table></div><p>MAE ratios above 1 mean the model is worse than its constant baseline. Rank IC is average within-date Spearman rank correlation. Positive spread indicates top-ranked stocks did better than bottom-ranked stocks on average. Do not compare raw MAE across different horizons without a horizon-specific baseline.</p></section><section><h2>5. Regime and trade-signal diagnostics</h2><p>For the 20D regime model, the ranking sign changes across regimes and periods. Its overall test IC is near zero, even though the five-session portfolio earns a higher net return. At actual trade signal dates, compare the scaled forecasts with the realized five-session outcome, not the unavailable future twenty-day outcome.</p><div class="tablewrap"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Partition</th>
+      <th>Regime</th>
+      <th>Dates</th>
+      <th>Mean IC</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>test</td>
+      <td>Downtrend</td>
+      <td>51</td>
+      <td>-0.1795</td>
+    </tr>
+    <tr>
+      <td>test</td>
+      <td>Uptrend</td>
+      <td>96</td>
+      <td>0.1039</td>
+    </tr>
+    <tr>
+      <td>test</td>
+      <td>Volatile</td>
+      <td>124</td>
+      <td>-0.0127</td>
+    </tr>
+    <tr>
+      <td>validation</td>
+      <td>Downtrend</td>
+      <td>39</td>
+      <td>0.0175</td>
+    </tr>
+    <tr>
+      <td>validation</td>
+      <td>Uptrend</td>
+      <td>79</td>
+      <td>-0.0302</td>
+    </tr>
+    <tr>
+      <td>validation</td>
+      <td>Volatile</td>
+      <td>79</td>
+      <td>0.0859</td>
+    </tr>
+  </tbody>
+</table></div><div class="tablewrap"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Model</th>
+      <th>Signals</th>
+      <th>IC at rebalance</th>
+      <th>Top3 − bottom3</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>5D relative Ridge</td>
+      <td>58</td>
+      <td>0.0211</td>
+      <td>0.08%</td>
+    </tr>
+    <tr>
+      <td>5D regime Ridge</td>
+      <td>58</td>
+      <td>0.0154</td>
+      <td>-0.24%</td>
+    </tr>
+    <tr>
+      <td>10D relative Ridge</td>
+      <td>58</td>
+      <td>-0.0037</td>
+      <td>-0.05%</td>
+    </tr>
+    <tr>
+      <td>10D regime Ridge</td>
+      <td>58</td>
+      <td>-0.0086</td>
+      <td>-0.45%</td>
+    </tr>
+    <tr>
+      <td>20D relative Ridge</td>
+      <td>58</td>
+      <td>0.0180</td>
+      <td>0.52%</td>
+    </tr>
+    <tr>
+      <td>20D regime Ridge</td>
+      <td>58</td>
+      <td>0.0150</td>
+      <td>0.70%</td>
+    </tr>
+  </tbody>
+</table></div><p>The 20D regime model’s test rank IC at actual five-session rebalances is only +0.0150, although its top-three minus bottom-three mean spread is +0.70 percentage points. This is weak, noisy evidence and does not establish forecasting skill.</p></section><section><h2>6. Presentation script</h2><p>“We redesigned the forecast to focus on relative stock returns and compared five-, ten- and twenty-session horizons. We use only matured labels in a rolling 504-session training window, re-estimating every 21 sessions. A causal price-based regime indicator lets the Ridge model adapt its coefficients during different market conditions. The twenty-session regime model had the best validation rank IC of the six candidates, but it did not meet our predictive quality gate. We therefore treat the subsequent portfolio result as an exploratory challenger, not validated market alpha.”</p></section><section><h2>7. Likely viva questions</h2><details><summary>Why returns rather than prices?</summary><p>Returns are comparable across securities and feed directly into allocation. Nominal prices can trend without creating predictive investment value.</p></details><details><summary>Why 20 days?</summary><p>A slower signal may reduce short-term noise. We compare 5, 10 and 20 days with identical timing and horizon-specific baselines; the best validation IC is the 20D regime model, not a passing production gate.</p></details><details><summary>What is data leakage?</summary><p>Using future information in feature construction or training. Here each refit only includes outcomes ending strictly before its signal date, and training preprocessing fits the same window.</p></details><details><summary>Does regime detection use news or GDP?</summary><p>No. The inconsistent shared macro columns were excluded; regimes are a close-price proxy, not explanations of real external events.</p></details><details><summary>Why is test return higher if ranking IC is weak?</summary><p>Portfolio return depends on weighted exposures, covariance, trading costs, and the particular sequence of returns. A single positive realized period can occur without dependable rank skill.</p></details><details><summary>What does the gate mean?</summary><p>IC above 0.03, positive spread, and MAE no worse than constant forecast on validation. The gate is an illustrative research policy, not a regulatory threshold. None passes.</p></details></section><footer>Evidence: bundled source data and outputs/ CSVs, design.json, test.log; prior baselines in baseline/. Retrospective synthetic-data research. This is not a live investment recommendation.</footer></main></body></html>
