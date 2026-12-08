@@ -67,6 +67,9 @@ def size_cmd(size):
     return r"\large" if size >= 13 else "" if size >= 10.5 else r"\small" if size >= 9.5 else r"\footnotesize" if size >= 8.5 else r"\scriptsize"
 
 
+SLASH = r"\texorpdfstring{/\allowbreak{}}{/}"                            # breakable "/" in headings, plain "/" in bookmarks
+
+
 class _Any:                                                            # absorbs attribute writes on returned "tables"
     def __setattr__(self, k, v): pass
 
@@ -76,7 +79,7 @@ class _Doc:
     def add_heading(self, text, level):
         cmd = {1: "section", 2: "subsection", 3: "subsubsection"}[level]
         if level == 1: L.append(r"\clearpage")
-        L.append(rf"\{cmd}{{{rich(text, brk=False)}}}")
+        L.append(rf"\{cmd}{{{rich(text, brk=False).replace('/', SLASH)}}}")
 
     def __getattr__(self, name):
         raise AttributeError(f"build_report_tex: the report body uses doc.{name}, which has no LaTeX equivalent yet")
@@ -104,6 +107,9 @@ def numbered(items):
     L.append(r"\end{enumerate}")
 
 
+H0 = r"\hspace{0pt}"                          # lets TeX hyphenate a body cell's first word (not used in header cells)
+
+
 def table(header, rows, widths, size=9, bold_first=False, zebra=True, align_right=(), left=False):
     scale = min(1.0, 16.9 / sum(widths))
     al = lambda j: r"\raggedleft" if j in align_right else r"\raggedright"
@@ -113,7 +119,7 @@ def table(header, rows, widths, size=9, bold_first=False, zebra=True, align_righ
     L.append(r"\hline\rowcolor{navy}" + " & ".join(rf"\textcolor{{white}}{{\textbf{{{rich(h)}}}}}" for h in header) + r" \\")
     L.append(r"\endhead")
     for i, r in enumerate(rows, start=1):
-        cells = [rich(v) if "**" in str(v) else (rf"\textbf{{{esc(v)}}}" if bold_first and j == 0 else esc(v)) for j, v in enumerate(r)]
+        cells = [H0 + (rich(v) if "**" in str(v) else (rf"\textbf{{{esc(v)}}}" if bold_first and j == 0 else esc(v))) for j, v in enumerate(r)]
         L.append((r"\rowcolor{zebra}" if zebra and i % 2 == 0 else "") + " & ".join(cells) + r" \\ \hline")
     L.append(r"\end{longtable}\endgroup")
     return _Any()
@@ -135,7 +141,7 @@ def figure(name, caption, width=16.0):
 
 
 def source(text):
-    L.append(rf"{{\scriptsize\color{{muted}}\textbf{{Evidence:}} {esc(text)}\par}}")
+    L.append(rf"\nopagebreak{{\scriptsize\sloppy\color{{muted}}\textbf{{Evidence:}} {esc(text)}\par}}")
 
 
 def code(text):
@@ -170,7 +176,7 @@ exec(compile(lambdas, "build_report_v2.py", "exec"), ns)
 GROUP, TEAM = ns["GROUP"], ns["TEAM"]
 L.append(r"\begin{titlepage}\vspace*{2.2cm}")
 L.append(r"{\small\color{accent}NOVAFIN GROUP \,|\, COURSE CAPSTONE\par}\vspace{8pt}")
-L.append(r"{\fontsize{24}{30}\selectfont\color{navy}Machine Learning for Enterprise Financial Strategy, Risk \& Capital Allocation\par}\vspace{10pt}")
+L.append(r"{\fontsize{24}{30}\selectfont\raggedright\color{navy}Machine Learning for Enterprise Financial Strategy, Risk \& Capital Allocation\par}\vspace{10pt}")
 L.append(r"{\large\color{ink2}Detailed report and code guide — how NovaFin should deploy ₹1,000 crore of incremental capital\par}\vspace{18pt}")
 kpis([("₹1,000 cr", "Board capital, eight envelopes"), ("₹58.1 cr", "First-stage release, gated"), ("₹2.2 cr", "Expected loss on first stage"), ("9", "Official modules, one decision chain")])
 L.append(rf"\vspace{{14pt}}{{\Large\color{{navy}}\textbf{{{esc(GROUP)}}}\par}}\vspace{{2pt}}")
@@ -202,11 +208,11 @@ PREAMBLE = r"""% !TeX program = xelatex
 \usepackage[hidelinks,bookmarksnumbered=false]{hyperref}
 \hypersetup{pdftitle={NovaFin Group Capstone: Machine Learning for Enterprise Financial Strategy, Risk and Capital Allocation}, pdfauthor={Group 9}}
 
-\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\linespread{1.08}\emergencystretch=3em
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt}\linespread{1.05}\emergencystretch=3em
 \setcounter{secnumdepth}{0}\setcounter{tocdepth}{2}
-\titleformat{\section}{\normalfont\fontsize{16}{20}\selectfont\color{navy}}{}{0pt}{}
-\titleformat{\subsection}{\normalfont\fontsize{12.5}{15}\selectfont\color{navy}}{}{0pt}{}
-\titleformat{\subsubsection}{\normalfont\fontsize{11}{13}\selectfont\color{accent}}{}{0pt}{}
+\titleformat{\section}{\normalfont\fontsize{16}{20}\selectfont\raggedright\color{navy}}{}{0pt}{}
+\titleformat{\subsection}{\normalfont\fontsize{12.5}{15}\selectfont\raggedright\color{navy}}{}{0pt}{}
+\titleformat{\subsubsection}{\normalfont\fontsize{11}{13}\selectfont\raggedright\color{accent}}{}{0pt}{}
 \titlespacing*{\section}{0pt}{0pt}{6pt}\titlespacing*{\subsection}{0pt}{12pt}{4pt}\titlespacing*{\subsubsection}{0pt}{9pt}{3pt}
 \setlist{itemsep=2pt,topsep=2pt,parsep=0pt,leftmargin=1.4em}
 \setlength{\LTpre}{3pt}\setlength{\LTpost}{6pt}\setlength{\tabcolsep}{0.15cm}\renewcommand{\arraystretch}{1.25}\arrayrulecolor{rule}
