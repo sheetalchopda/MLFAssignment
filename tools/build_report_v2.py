@@ -1,7 +1,7 @@
 """Usage (from GroupX_Code, after tools/report_assets.py and tools/allocation_evidence.py):
     python tools/build_report_v2.py  [root] [outfile]
 
-Build GroupX_Report_v2.docx (detailed report + code guide) from verified facts/charts."""
+Build Group9_Report.docx (detailed report + code guide) from verified facts/charts."""
 from __future__ import annotations
 import json, sys
 from pathlib import Path
@@ -22,7 +22,7 @@ F = json.load(open(HERE / "facts.json", encoding="utf-8"))
 EV = pd.read_csv(G / "outputs" / "m9_allocation_evidence.csv")
 EVS = json.load(open(G / "outputs" / "m9_allocation_evidence.json", encoding="utf-8"))
 SA = json.load(open(G / "outputs" / "m5_signal_audit.json", encoding="utf-8"))   # tools/signal_audit.py
-OUTFILE = Path(sys.argv[2]) if len(sys.argv) > 2 else HERE / "GroupX_Report_v2.docx"
+OUTFILE = Path(sys.argv[2]) if len(sys.argv) > 2 else HERE / "Group9_Report.docx"
 
 # Worked examples for the "why" explanations, read from shipped outputs (initiative 1075, loans 203941/203899, option 7001075).
 import math
@@ -44,7 +44,8 @@ assert abs(x8_put - X8.BS_Recomputed) < 1e-6 and abs((_N(x8_d1) - 1) - X8.Delta)
 NAVY, BLUE, INK2, MUTED = RGBColor(0x13, 0x29, 0x3D), RGBColor(0x1C, 0x5C, 0xAB), RGBColor(0x52, 0x51, 0x4E), RGBColor(0x89, 0x87, 0x81)
 HEAD_FILL, ZEBRA, CALLOUT = "13293D", "F4F4F1", "EAF2FC"
 BODY_FONT, HEAD_FONT = "Calibri", "Segoe UI Semibold"
-TEAM = ["Sheetal Jain", "Ritu Agarwal", "Vaishnavi Choppakatla", "Swathi Gangarpu"]
+GROUP = "Group 9"
+TEAM = [("Sheetal Jain", "x2ssj686"), ("Ritu Agarawal", "x2ria170"), ("Vaishnavi Choppakatla", "x2vac396"), ("Swathi Gangarpu", "x2sgv203")]   # cover: name, student ID
 
 doc = Document()
 sec = doc.sections[0]
@@ -206,18 +207,19 @@ lakh = lambda v: f"₹{v:.2f} lakh" if v >= 0 else f"−₹{-v:.2f} lakh"
 sec.different_first_page_header_footer = True
 hp = sec.header.paragraphs[0]; run(hp, "NovaFin Group Capstone  ·  ML-driven financial strategy, risk & decision support", size=8, color=MUTED)
 fp = sec.footer.paragraphs[0]; fp.alignment = WD_ALIGN_PARAGRAPH.RIGHT
-run(fp, "Group X  ·  synthetic educational data  ·  page ", size=8, color=MUTED); r = field(fp, "PAGE"); r.font.size = Pt(8); r.font.color.rgb = MUTED
+run(fp, f"{GROUP}  ·  synthetic educational data  ·  page ", size=8, color=MUTED); r = field(fp, "PAGE"); r.font.size = Pt(8); r.font.color.rgb = MUTED
 
 # ------------------------------------------------------------------ cover
-for _ in range(5): doc.add_paragraph()
+for _ in range(3): doc.add_paragraph()
 para("NOVAFIN GROUP  |  COURSE CAPSTONE", size=10, color=BLUE, after=6)
 p = doc.add_paragraph(); run(p, "Machine Learning for Enterprise Financial Strategy, Risk & Capital Allocation", size=26, color=NAVY, font=HEAD_FONT)
 p.paragraph_format.space_after = Pt(10)
 para("Detailed report and code guide — how NovaFin should deploy ₹1,000 crore of incremental capital", size=13, color=INK2, after=24)
 kpis([("₹1,000 cr", "Board capital, eight envelopes"), ("₹58.1 cr", "First-stage release, gated"), ("₹2.2 cr", "Expected loss on first stage"), ("9", "Official modules, one decision chain")])
-for _ in range(3): doc.add_paragraph()
-para("Group X  (placeholder — replace with the group number before submission)", bold_lead="", size=10.5, color=NAVY)
-para("Team: " + "  ·  ".join(TEAM), size=10.5, color=INK2)
+doc.add_paragraph()
+p = doc.add_paragraph(); run(p, GROUP, bold=True, size=14, color=NAVY, font=HEAD_FONT); p.paragraph_format.space_after = Pt(4)
+t = table(["Team member", "Student ID"], [[n, i] for n, i in TEAM], [6.0, 3.5], size=10)
+t.alignment = WD_TABLE_ALIGNMENT.LEFT
 para("December 2026  ·  Version 2 (supersedes GroupX_Report_Detailed_Verified.pdf)", size=10, color=MUTED)
 para("All datasets are synthetic and for educational use. Monetary dataset fields are INR lakh unless column context indicates otherwise "
      "(per-unit quote prices; loan balances); Board capital is INR crore (1 crore = 100 lakh). Random seed 42 throughout.", size=8.5, color=MUTED)
@@ -841,6 +843,7 @@ code("""GroupX_Code/
   tools/signal_audit.py           Module 5 signal audit (this report, Section 7.5)
   tools/report_assets.py          rebuilds every figure/table in this report -> report_assets/
   tools/build_report_v2.py, build_deck_v2.py   rebuild this report and the Board deck
+  tools/build_report_tex.py       LaTeX edition of this report (same content, XeLaTeX)
   tests/                    51 unit tests (finance identities, leakage, metrics)
   Module_0X_<Name>/         per-module notebook (executed), dataset, outputs, guide
   Research_Extensions/      three standalone challenger pipelines with their own tests

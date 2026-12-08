@@ -1,6 +1,6 @@
 # NovaFin Capstone — Code and Reproducibility Guide (v2, 2 December 2026)
 
-This guide explains how to run, read and reuse the NovaFin code. It matches Section 13 of `GroupX_Report_v2.pdf`.
+This guide explains how to run, read and reuse the NovaFin code. It matches Section 13 of `Group9_Report.pdf`.
 All data are synthetic and for educational use. The random seed is 42 everywhere. No paid APIs are used.
 
 ## 1. What is in the package
@@ -17,6 +17,7 @@ All data are synthetic and for educational use. The random seed is 42 everywhere
 | `tools/signal_audit.py` | Module 5 signal audit: data diagnostics, 6 algorithms × 2 feature sets, robustness and placebo checks on train + validation only (new in v2) |
 | `tools/report_assets.py` | Rebuilds every v2 report figure and table into `report_assets/` (new in v2) |
 | `tools/build_report_v2.py`, `tools/build_deck_v2.py` | Rebuild the v2 report (DOCX) and Board deck (PPTX) from `report_assets/` (new in v2) |
+| `tools/build_report_tex.py` | LaTeX edition of the report: runs the same content as `build_report_v2.py` with LaTeX output; compile with XeLaTeX |
 | `tests/` | 51 unit tests: finance identities, leakage guards, metric definitions, allocation ledger |
 | `Module_0X_<Name>/` | Executed notebook, module dataset, generated outputs, study guide |
 | `Research_Extensions/` | Three standalone challenger pipelines, each with its own README, requirements and tests |
@@ -56,9 +57,12 @@ To rebuild the v2 report figures and documents (optional):
 ```
 python -m pip install -r tools/requirements-docs.txt
 python tools/report_assets.py                  # needs outputs/m5_signal_audit.json and m9_allocation_evidence.json
-python tools/build_report_v2.py . GroupX_Report_v2.docx
-python tools/build_deck_v2.py  . GroupX_PPT_v2.pptx
+python tools/build_report_v2.py . Group9_Report.docx
+python tools/build_deck_v2.py  . Group9_PPT.pptx
+python tools/build_report_tex.py . latex          # LaTeX edition: latex/Group9_Report.tex + charts/ + fonts/
 ```
+
+Compile the LaTeX edition with XeLaTeX (`cd latex && latexmk -xelatex Group9_Report.tex`), or upload the folder to Overleaf and set Menu → Compiler → XeLaTeX. The DejaVu fonts it uses are bundled in `latex/fonts/`, so no system fonts are needed.
 
 ## 4. Run the research extensions
 

@@ -1,7 +1,7 @@
 """Usage (from GroupX_Code, after tools/report_assets.py and tools/allocation_evidence.py):
     python tools/build_deck_v2.py  [root] [outfile]
 
-Build GroupX_PPT_v2.pptx — 15-slide Board presentation + Q&A appendix, from verified facts/charts."""
+Build Group9_PPT.pptx — 15-slide Board presentation + Q&A appendix, from verified facts/charts."""
 from __future__ import annotations
 import json, re, sys
 from pathlib import Path
@@ -20,7 +20,7 @@ CH, TB = HERE / "charts", HERE / "tables"
 F = json.load(open(HERE / "facts.json", encoding="utf-8"))
 EV = pd.read_csv(G / "outputs" / "m9_allocation_evidence.csv")
 EVS = json.load(open(G / "outputs" / "m9_allocation_evidence.json", encoding="utf-8"))
-OUTFILE = Path(sys.argv[2]) if len(sys.argv) > 2 else HERE / "GroupX_PPT_v2.pptx"
+OUTFILE = Path(sys.argv[2]) if len(sys.argv) > 2 else HERE / "Group9_PPT.pptx"
 
 NAVY, BLUE, INK, INK2, MUTED = RGBColor(0x13, 0x29, 0x3D), RGBColor(0x2A, 0x78, 0xD6), RGBColor(0x0B, 0x0B, 0x0B), RGBColor(0x52, 0x51, 0x4E), RGBColor(0x89, 0x87, 0x81)
 PALE, ZEBRA, WHITE, LINE = RGBColor(0xEA, 0xF2, 0xFC), RGBColor(0xF4, 0xF4, 0xF1), RGBColor(255, 255, 255), RGBColor(0xD9, 0xD8, 0xD2)
@@ -28,8 +28,9 @@ FONT = "Segoe UI"; FONT_B = "Segoe UI Semibold"
 W, H = 13.333, 7.5
 prs = Presentation(); prs.slide_width, prs.slide_height = Inches(W), Inches(H)
 BLANK = prs.slide_layouts[6]
-TEAM = {"open": "Shibali Mitra", "m14": "Amit Sinha", "m56": "Sheetal Jain", "m78": "Suraj Iyer", "close": "Sudhir Shambharkar"}   # speaker-note presenters (kept as rehearsed)
-COVER_TEAM = ["Sheetal Jain", "Ritu Agarwal", "Vaishnavi Choppakatla", "Swathi Gangarpu"]                                          # team named on the cover
+GROUP = "Group 9"
+COVER_TEAM = [("Sheetal Jain", "x2ssj686"), ("Ritu Agarawal", "x2ria170"), ("Vaishnavi Choppakatla", "x2vac396"), ("Swathi Gangarpu", "x2sgv203")]   # cover: name, student ID
+TEAM = dict.fromkeys(["open", "m14", "m56", "m78", "close"], GROUP)   # speaker-note header: the whole team presents (no per-module split)
 SA = json.load(open(G / "outputs" / "m5_signal_audit.json", encoding="utf-8"))   # tools/signal_audit.py
 NUMERIC = re.compile(r"[\s*₹+\-−~≈]*[\d.,]+\s*(%|L|cr|lakh)?(\s*/\s*[\d.,]+)?[\s*]*")
 pct = lambda v, d=1: f"{v*100:.{d}f}%".replace("-", "−")   # true minus sign
@@ -119,7 +120,7 @@ def new(kicker, title, presenter, notes, secs, appendix=False):
     rect(s, 0, 0, W, 0.09, NAVY)
     tb(s, 0.55, 0.32, 9, 0.3, kicker.upper(), size=11, color=BLUE, font=FONT_B)
     tb(s, 0.55, 0.6, 12.2, 0.7, title, size=26, color=NAVY, font=FONT_B)
-    tb(s, 0.55, 7.08, 8, 0.25, "NovaFin Group Capstone  ·  Group X  ·  synthetic educational data", size=9, color=MUTED)
+    tb(s, 0.55, 7.08, 8, 0.25, f"NovaFin Group Capstone  ·  {GROUP}  ·  synthetic educational data", size=9, color=MUTED)
     tb(s, 12.2, 7.08, 0.6, 0.25, str(state["n"]), size=9, color=MUTED, align=PP_ALIGN.RIGHT)
     head = f"{presenter} — about {secs} seconds" if not appendix else "Q&A reference — not part of the timed 10-minute talk"
     s.notes_slide.notes_text_frame.text = head + "\n\n" + notes
@@ -132,10 +133,11 @@ rect(s, 0, 0, W, H, NAVY); rect(s, 0.6, 1.2, 0.08, 4.6, BLUE)
 tb(s, 0.95, 1.2, 10, 0.4, "NOVAFIN GROUP  |  BOARD PRESENTATION  |  DECEMBER 2026", size=12, color=RGBColor(0x9E, 0xC5, 0xF4), font=FONT_B)
 tb(s, 0.95, 1.75, 11.5, 1.8, "₹1,000 crore: where machine learning earns the right to deploy capital", size=38, color=WHITE, font=FONT_B)
 tb(s, 0.95, 3.75, 11, 0.6, "Nine modules, one decision chain: data → ML prediction → financial metric → risk → decision", size=17, color=RGBColor(0xCD, 0xE2, 0xFB))
-tb(s, 0.95, 5.0, 11, 0.4, "Group X (placeholder — replace with group number)", size=13, color=WHITE, font=FONT_B)
-tb(s, 0.95, 5.4, 11.5, 0.4, "  ·  ".join(COVER_TEAM), size=13, color=RGBColor(0xCD, 0xE2, 0xFB))
+tb(s, 0.95, 4.65, 11, 0.4, GROUP, size=16, color=WHITE, font=FONT_B)
+for k, (n, i) in enumerate(COVER_TEAM):
+    tb(s, 0.95 + (k % 2) * 4.6, 5.15 + (k // 2) * 0.42, 4.5, 0.4, [f"**{n}**  ·  {i}"], size=13, color=RGBColor(0xCD, 0xE2, 0xFB))
 tb(s, 0.95, 6.7, 11.5, 0.3, "Synthetic educational data. Dataset money in INR lakh unless context says otherwise; Board capital in INR crore.", size=12, color=RGBColor(0xCD, 0xE2, 0xFB))
-s.notes_slide.notes_text_frame.text = (f"{TEAM['open']} — about 25 seconds\n\nGood morning. The Board has given us one thousand crore and one question: how do we use machine learning "
+s.notes_slide.notes_text_frame.text = (f"{GROUP}: {', '.join(n for n, _ in COVER_TEAM)} — about 25 seconds\n\nGood morning. The Board has given us one thousand crore and one question: how do we use machine learning "
     "to grow while keeping credit, fraud, market, liquidity and derivatives risk under control? Over the next ten minutes we will show you where we recommend deploying the money, "
     "what risk that takes, and how each risk is controlled — and we will be candid about where machine learning helps and where it does not.")
 
